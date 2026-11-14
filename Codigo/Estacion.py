@@ -1,7 +1,7 @@
 from Constates import VELOCIDAD_MAXIMA
 
 class Estacion:
-    def __init__(self, nombre, id, latitud, longitud, lineas):
+    def __init__(self, nombre, lineas, id, latitud, longitud,accesible):
         self.id = id
         self.nombre = nombre
         self.latitud = latitud
@@ -9,6 +9,7 @@ class Estacion:
         self.lineas = lineas
         self.coste = float('inf')  # Inicializamos el coste como infinito
         self.anterior = None  # Inicializamos la estación anterior como None
+        self.accesible = accesible
 
 
     def __str__(self):
@@ -25,6 +26,8 @@ class Estacion:
     #Definimos comparacion de esatciones dependiendo de su coste muy simple pero es necesario para las librerias como heap
     def __lt__(self, other):
         if self.coste == other.coste: #para que no haya empates es por asegurar cada uo tien id distintos asi que perfecto
+            if(self.id == other.id):
+                return self.lineas < other.lineas
             return self.id < other.id
 
 
@@ -35,11 +38,13 @@ class Estacion:
         if not isinstance(other,Estacion):
             return False
 
-        return self.id == other.id
+        if(self.id == other.id):
+            return self.lineas==other.lineas
+        return False
 
     def __hash__(self):
 
-        return hash(self.id)
+        return hash((self.id,self.lineas))
 
     def setG(self, g):
         self.g = g

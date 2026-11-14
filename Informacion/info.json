@@ -2,8 +2,7 @@
     "estaciones":{
         "Talleres": {
             "nombre": "Talleres",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 1,
             "coordenadas": {
                 "latitud": 25.753889,
@@ -12,8 +11,7 @@
         },
         "San Bernabé": {
             "nombre": "San Bernabé",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 2,
             "coordenadas": {
                 "latitud": 25.748333,
@@ -22,8 +20,7 @@
         },
         "Unidad Modelo": {
             "nombre": "Unidad Modelo",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 3,
             "coordenadas": {
                 "latitud": 25.741944,
@@ -32,8 +29,7 @@
         },
         "Aztlán": {
             "nombre": "Aztlán",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 4,
             "coordenadas": {
                 "latitud": 25.732222,
@@ -42,8 +38,7 @@
         },
         "Penitenciaria": {
             "nombre": "Penitenciaria",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 5,
             "coordenadas": {
                 "latitud": 25.723333,
@@ -52,8 +47,7 @@
         },
         "Alfonso Reyes": {
             "nombre": "Alfonso Reyes",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 6,
             "coordenadas": {
                 "latitud": 25.716111,
@@ -62,8 +56,7 @@
         },
         "Mitras": {
             "nombre": "Mitras",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 7,
             "coordenadas": {
                 "latitud": 25.705556,
@@ -72,8 +65,7 @@
         },
         "Simon Bolívar": {
             "nombre": "Simón Bolívar",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 8,
             "coordenadas": {
                 "latitud": 25.699167,
@@ -82,8 +74,7 @@
         },
         "Hospital": {
             "nombre": "Hospital",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 9,
             "coordenadas": {
                 "latitud": 25.691944,
@@ -92,8 +83,7 @@
         },
         "Edison": {
             "nombre": "Edison",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 10,
             "coordenadas": {
                 "latitud": 25.686944,
@@ -102,8 +92,7 @@
         },
         "Central": {
             "nombre": "Central",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 11,
             "coordenadas": {
                 "latitud": 25.686944,
@@ -112,8 +101,7 @@
         },
         "Cuauhtémoc": {
             "nombre": "Cuauhtémoc",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1,2],
+            "linea": 1,
             "id": 12,
             "coordenadas": {
                 "latitud": 25.686111,
@@ -122,8 +110,7 @@
         },
         "Del Golfo": {
             "nombre": "Del Golfo",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 13,
             "coordenadas": {
                 "latitud": 25.685000,
@@ -132,8 +119,7 @@
         },
         "Felix U. Gómez": {
             "nombre": "Felix U. Gómez",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1,3],
+            "linea": 1,
             "id": 14,
             "coordenadas": {
                 "latitud": 25.683889,
@@ -142,8 +128,7 @@
         },
         "Parque Fundidora": {
             "nombre": "Parque Fundidora",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 15,
             "coordenadas": {
                 "latitud": 25.683611,
@@ -152,8 +137,7 @@
         },
         "Y Griega": {
             "nombre": "Y Griega",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 16,
             "coordenadas": {
                 "latitud": 25.683056,
@@ -162,8 +146,7 @@
         },
         "Eloy Cavazos": {
             "nombre": "Eloy Cavazos",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 17,
             "coordenadas": {
                 "latitud": 25.680000,
@@ -172,8 +155,7 @@
         },
         "Lerdo de Tejeda": {
             "nombre": "Lerdo de Tejeda",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 18,
             "coordenadas": {
                 "latitud": 25.679722,
@@ -182,8 +164,7 @@
         },
         "Exposición": {
             "nombre": "Exposición",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [1],
+            "linea": 1,
             "id": 19,
             "coordenadas": {
                 "latitud": 25.679444,
@@ -192,8 +173,7 @@
         },
         "Sendero": {
             "nombre": "Sendero",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 20,
             "coordenadas": {
                 "latitud": 25.768611,
@@ -202,8 +182,7 @@
         },
         "Santiago Tapia": {
             "nombre": "Santiago Tapia",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 21,
             "coordenadas": {
                 "latitud": 25.759444,
@@ -212,8 +191,7 @@
         },
         "San Nicolás": {
             "nombre": "San Nicolás",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 22,
             "coordenadas": {
                 "latitud":  25.752500,
@@ -222,8 +200,7 @@
         },
         "Anáhuac": {
             "nombre": "Anáhuac",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 23,
             "coordenadas": {
                 "latitud": 25.740278,
@@ -232,8 +209,7 @@
         },
         "Universidad": {
             "nombre": "Universidad",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 24,
             "coordenadas": {
                 "latitud": 25.724444,
@@ -242,8 +218,7 @@
         },
         "Niños Heroes": {
             "nombre": "Niños Héroes",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 25,
             "coordenadas": {
                 "latitud": 25.712222,
@@ -252,8 +227,7 @@
         },
         "Regina": {
             "nombre": "Regina",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 26,
             "coordenadas": {
                 "latitud": 25.7079,
@@ -262,18 +236,25 @@
         },
         "General Anaya": {
             "nombre": "General Anaya",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 27,
             "coordenadas": {
                 "latitud": 25.696944,
                 "longitud": -100.316667
             }
         },
+        "Cuauhtémoc2": {
+            "nombre": "Cuauhtémoc",
+            "linea": 2,
+            "id": 12,
+            "coordenadas": {
+                "latitud": 25.686111,
+                "longitud": -100.316944
+            }
+        },
         "Alameda": {
             "nombre": "Alameda",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 28,
             "coordenadas": {
                 "latitud": 25.676944,
@@ -282,18 +263,16 @@
         },
         "Fundadores": {
             "nombre": "Fundadores",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 29,
             "coordenadas": {
-                "latitud": 25672778,
+                "latitud": 25.672778,
                 "longitud": -100.319722
             }
         },
         "Padre Mier": {
             "nombre": "Padre Mier",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2],
+            "linea": 2,
             "id": 30,
             "coordenadas": {
                 "latitud": 25.668889,
@@ -302,8 +281,16 @@
         },
         "General I. Zaragoza": {
             "nombre": "General I. Zaragoza",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [2, 3],
+            "linea": 2,
+            "id": 31,
+            "coordenadas": {
+                "latitud": 25.667778,
+                "longitud": -100.310278
+            }
+        },
+        "General I. Zaragoza3": {
+            "nombre": "General I. Zaragoza",
+            "linea": 3,
             "id": 31,
             "coordenadas": {
                 "latitud": 25.667778,
@@ -312,8 +299,7 @@
         },
         "Santa Lucía": {
             "nombre": "Santa Lucía",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [3],
+            "linea": 3,
             "id": 32,
             "coordenadas": {
                 "latitud": 25.674444,
@@ -322,19 +308,17 @@
         },
         "Colonia Obrera": {
             "nombre": "Colonia Obrera",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [3],
+            "linea": 3,
             "id": 33,
             "coordenadas": {
                 "latitud": 25.679444,
                 "longitud": -100.301389
             }
         },
-        "Felix U. Gómez": {
+        "Felix U. Gómez3": {
             "nombre": "Felix U. Gómez",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [3],
-            "id": 34,
+            "linea": 3,
+            "id": 14,
             "coordenadas": {
                 "latitud": 25.684722,
                 "longitud": -100.298333
@@ -342,9 +326,8 @@
         },
         "Metalúrgicos": {
             "nombre": "Metalúrgicos",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [3],
-            "id": 35,   
+            "linea": 3,
+            "id": 34,   
             "coordenadas": {
                 "latitud": 25.689167,
                 "longitud": -100.295556
@@ -352,9 +335,8 @@
         },
         "Colonia Moderna": {
             "nombre": "Colonia Moderna",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [3],
-            "id": 36,
+            "linea": 3,
+            "id": 35,
             "coordenadas": {
                 "latitud": 25.693611,
                 "longitud": -100.292222
@@ -362,9 +344,8 @@
         },
         "Ruiz Cortines": {
             "nombre": "Ruiz Cortines",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [3],
-            "id": 37,
+            "linea": 3,
+            "id": 36,
             "coordenadas": {
                 "latitud": 25.695278,
                 "longitud": -100.291944
@@ -372,9 +353,8 @@
         },
         "Los Ángeles": {
             "nombre": "Los Ángeles",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [3],
-            "id": 38,
+            "linea": 3,
+            "id": 37,
             "coordenadas": {
                 "latitud": 25.708056,
                 "longitud": -100.281667
@@ -382,9 +362,8 @@
         },
         "Hospital Metropolitano": {
             "nombre": "Hospital Metropolitano",
-            "descripcion": "Estación de tren ubicada en Monterrey",
-            "linea": [3],
-            "id": 39,
+            "linea": 3,
+            "id": 38,
             "coordenadas": {
                 "latitud": 25.713889,
                 "longitud": -100.273611
