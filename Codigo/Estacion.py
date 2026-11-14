@@ -46,9 +46,6 @@ class Estacion:
 
         return hash((self.id,self.lineas))
 
-    def setG(self, g):
-        self.g = g
-
 
     def getH(self, meta):
 

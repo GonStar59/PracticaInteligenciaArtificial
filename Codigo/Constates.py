@@ -3,8 +3,6 @@
 #Por ahora lo rellenamos y si se queda relleno pues tal cual
 
 
-
-
-
+ESTACIONES = {}
 
 VELOCIDAD_MAXIMA = 70 #km/h
