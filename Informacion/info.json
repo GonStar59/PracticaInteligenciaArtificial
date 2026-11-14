@@ -399,8 +399,28 @@
         "velocidadMedia": 30,
         "unidades": "km/h",
         "fuente": "https://es.wikipedia.org/wiki/Metrorrey"
-    }
+    },
 
+    "transbordos":{
+        "12": {
+            "tiempo": 3
+        },
+        "21": {
+            "tiempo": 3
+        },
+        "13": {
+            "tiempo": 3
+        },
+        "31": {
+            "tiempo": 3
+        },
+        "23": {
+            "tiempo": 3
+        },
+        "32": {
+            "tiempo": 3
+        }
+    }
 
 
 }

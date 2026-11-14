@@ -1,0 +1,16 @@
+Estaciones distintas por linea mismo id hay que cambiar el eq y el hash
+
+
+G distintas:
+
+    General: calcular teniendo en cuenta cuando pasan los trenes y los trasbordos teniendo en cuanta cuando sales
+
+    Ascensores: tener en cuenta Ascensores.
+
+    Menos trasbordos: tener en cuanta transbordos
+
+
+Salir a una hora 
+Llegar antes de una hora (calcualamos la h desde la salida a el destino ver la H en el sitio inicial al fianl resatrle y ver si se llega a tiempo y sino restare un intervalo de tren hasta que se llege antes)
+
+

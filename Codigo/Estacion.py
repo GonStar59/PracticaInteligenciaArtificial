@@ -30,6 +30,17 @@ class Estacion:
 
         return self.coste < other.coste
 
+    #Comparamas la igualdad para que no se base en el coste por si el ocste cambia 
+    def __eq__(self, other):
+        if not isinstance(other,Estacion):
+            return False
+
+        return self.id == other.id
+
+    def __hash__(self):
+
+        return hash(self.id)
+
     def setG(self, g):
         self.g = g
 
