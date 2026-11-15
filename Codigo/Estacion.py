@@ -25,7 +25,7 @@ class Estacion:
 
     #Definimos comparacion de esatciones dependiendo de su coste muy simple pero es necesario para las librerias como heap
     def __lt__(self, other):
-        if self.coste == other.coste: #para que no haya empates es por asegurar cada uo tien id distintos asi que perfecto
+        if self.coste == other.coste: #para que no haya empates es por asegurar cada uno tien id distintos asi que perfecto
             if(self.id == other.id):
                 return self.lineas < other.lineas
             return self.id < other.id
@@ -46,6 +46,8 @@ class Estacion:
 
         return hash((self.id,self.lineas))
 
+    def setG(self, g):
+        self.g = g
 
     def getH(self, meta):
 

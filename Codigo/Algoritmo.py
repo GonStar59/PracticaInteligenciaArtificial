@@ -1,10 +1,10 @@
 # Base del algoritmo A* 
 # Segun vayamos implementando el resto de clases habra actulizarlo un poco
-from Codigo.Constates import ESTACIONES
+from Codigo.Constates import ESTACIONES, GRAFO
 from pqdict import pqdict
 
 
-def A_estrella(inicio, meta, grafo):
+def A_estrella(inicio,meta,conseguirG):
     # Para la lista abierta se tiene que tener de manera eficiente una estructura de 
     # datos que mantenga la siguiente estacion de menor coste arriba, osea tiene que ser una lista ordenada por coste.
     # La idea seria usar un monticulo, que es una cola de prioridades ya que lo que necesitamos es sacar un nodo cada vez
@@ -19,10 +19,10 @@ def A_estrella(inicio, meta, grafo):
     #como en las metas puede haber posibles salidas distintas desde la misma estacion.
     posiblesSalidas = ESTACIONES[inicio.id]
     for salida in posiblesSalidas:
-        # Calcularemos la h del nodo inicial y la g que es 0 (obvio) y añadimos su suma al coste (f) del nodo inicial
-        salida.setG(0)
+        # Calcularemos la h del nodo inicial y la g que es cauanto hay que esperara al siguinete tren  y añadimos su suma al coste (f) del nodo inicial
+        salida.setG(conseguirG(salida, salida))  # Calculamos el coste g del nodo inicial
         salida.coste = salida.getH(meta) + salida.g
-        
+
         # Añadimos el nodo inicial a la lista abierta
         listaAbierta.additem(salida, salida.coste)
   
@@ -32,14 +32,26 @@ def A_estrella(inicio, meta, grafo):
         # Sacamos en primero nodo de la lista abierta (el nodo en la cima)
         actual = listaAbierta.pop(default=None)#para que no lanze excepciones si la lista esta vacia y no hay nodo que sacar
 
+        #añadimos el nodo a la lista cerrada
+        listaCerrada.add(actual)
+
+        #Comprobamos la condicion de salida
+        #buscar las posibles metas puede haber varias si la ultima estacion tiene transbordo y se puede llegar a la meta por varias lineas de metro distintas
+        posiblesMetas = ESTACIONES[meta.id]
+        for metas in posiblesMetas:
+            if metas in listaCerrada:
+                return metas
+
+        
         # Obtenemos los vecinos de la estacion actual e iteramos 
-        for nuevo in grafo[actual]:
+        for nuevo in GRAFO[actual]:
            # Si ya esta en la lista cerrada no lo exploramos
             if nuevo in listaCerrada:
                 continue
 
             #calculamos el nuevo coste 
-            coste = conseguirG(actual, nuevo) + actual.g + nuevo.getH(meta)
+            nuevoG = conseguirG(actual, nuevo) + actual.g
+            coste = nuevoG + nuevo.getH(meta)
 
             
             #TODO
@@ -53,6 +65,7 @@ def A_estrella(inicio, meta, grafo):
                 if coste < value:
                     #actulizamos el nuevo coste camino en el nodo y en el  heap
                     listaAbierta.updateitem(nuevo, coste)
+                    nuevo.setG(nuevoG)
                     nuevo.nuevoCoste(coste)
                     nuevo.setAnterior(actual)
                 #como el coste nuevo es mayor que el anterior se ignora este camino
@@ -60,23 +73,10 @@ def A_estrella(inicio, meta, grafo):
             else:#nodo nuevo
                 #añadimos el nodo nuevo a la lista y actulizamos la infomcion del nodo
                 listaAbierta.additem(nuevo, coste)
+                nuevo.setG(nuevoG)
                 nuevo.nuevoCoste(coste)
                 nuevo.setAnterior(actual)
-
-            #este es todo el algoritmo en el fondo asi que fin .
+        #fin de A*
         
-
-
-        #buscar las posibles metas puede haber varias si la ultima estacion tiene transbordo y se puede llegar a la meta por varias lineas de metro distintas
-        posiblesMetas = ESTACIONES[meta.id]
-        for metas in posiblesMetas:
-            if metas in listaCerrada:
-                return metas
-
-
-def conseguirG(actual, nuevo):
-
-    # TODO IMPLEMENTAR CUAL VA A SER EL COSTE 
-    # la idea seria tener en cuenta los transbordos y con la informacion que tenemos recolectada podemos tener en cuenta cuando pasa el tren y todo
-    # Si estas ya en el tren no tienes que esperar a que pase etc etc etc
-    return 0
+        
+        
