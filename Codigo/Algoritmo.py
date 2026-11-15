@@ -1,6 +1,6 @@
 # Base del algoritmo A* 
 # Segun vayamos implementando el resto de clases habra actulizarlo un poco
-from Codigo.Constates import ESTACIONES, GRAFO
+from Constantes import ESTACIONES, GRAFO
 from pqdict import pqdict
 
 

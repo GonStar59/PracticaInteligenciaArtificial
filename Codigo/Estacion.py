@@ -1,4 +1,4 @@
-from Constates import VELOCIDAD_MAXIMA
+from Constantes import VELOCIDAD_MAXIMA
 
 class Estacion:
     def __init__(self, nombre, lineas, id, latitud, longitud,accesible):
@@ -13,7 +13,7 @@ class Estacion:
 
 
     def __str__(self):
-        return f"Estación: {self.nombre}, Ubicación: ({self.latitud}, {self.longitud}), Líneas: {', '.join(self.lineas)}"
+        return f"Estación: {self.nombre}, Ubicación: ({self.latitud}, {self.longitud}), Líneas: {self.lineas}"
 
     #el coste sera el coste estimado que se tiene hasta el final 
     def nuevoCoste(self, coste):

@@ -1,4 +1,4 @@
-from Codigo.Constates import GRAFO, TIEMPO_DE_SALIDA, TRANSBORDOS 
+from Constantes import GRAFO, TIEMPO_DE_SALIDA, TRANSBORDOS 
 
 def conseguirG(actual, nuevo):
     #devuelve lo que hay que sumarle al G del anterior el tiempo que se tarda desde la actual hasta aqui en minutos
