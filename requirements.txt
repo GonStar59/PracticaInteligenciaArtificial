@@ -1,1 +1,2 @@
+networkx==3.7
 pqdict==1.5.1
