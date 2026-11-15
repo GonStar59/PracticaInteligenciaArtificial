@@ -7,7 +7,6 @@ INFO_JSON = "Informacion/info.json"
 
 ESTACIONES = {}
 
-HORARIOS = {}
 
 TRANSBORDOS = {}
 
