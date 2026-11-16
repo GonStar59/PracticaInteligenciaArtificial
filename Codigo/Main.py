@@ -22,7 +22,7 @@ for estaciones in informacion["estaciones"].values():
 
 
 for conexiones in informacion["Conexiones"]:
-    GRAFO.add_edge(conexiones["salida"],conexiones["destino"], weigth=conexiones["peso"], tiempoHastaAqui=conexiones["TiempoHastaAqui"] )
+    GRAFO.add_edge(ESTACIONES[conexiones["salida"]][conexiones["salidaLinea"]],ESTACIONES[conexiones["destino"]][conexiones["destinoLinea"]], weigth=conexiones["peso"], tiempoHastaAqui=conexiones["TiempoHastaAqui"] )
 
 VELOCIDAD_MAXIMA = informacion["tren"]["velocidadMax"]
 
