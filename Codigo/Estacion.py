@@ -13,7 +13,7 @@ class Estacion:
 
 
     def __str__(self):
-        return f"Estación: {self.nombre}, Ubicación: ({self.latitud}, {self.longitud}), Líneas: {self.lineas}"
+        return f"{self.nombre} (L{self.lineas})"
 
     #el coste sera el coste estimado que se tiene hasta el final 
     def nuevoCoste(self, coste):

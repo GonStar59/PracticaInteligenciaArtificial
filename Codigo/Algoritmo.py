@@ -44,7 +44,7 @@ def A_estrella(inicio,meta,conseguirG):
 
         
         # Obtenemos los vecinos de la estacion actual e iteramos 
-        for nuevo in GRAFO[actual]:
+        for nuevo in GRAFO.neighbors(actual):
            # Si ya esta en la lista cerrada no lo exploramos
             if nuevo in listaCerrada:
                 continue

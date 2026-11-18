@@ -1,4 +1,4 @@
-from Constantes import GRAFO, TIEMPO_DE_SALIDA, TRANSBORDOS 
+from Constantes import GRAFO, TIEMPO_DE_SALIDA
 
 def conseguirG(actual, nuevo):
     #devuelve lo que hay que sumarle al G del anterior el tiempo que se tarda desde la actual hasta aqui en minutos
@@ -13,7 +13,7 @@ def conseguirG(actual, nuevo):
 
     if(actual.id == nuevo.id):#transbordo hay que bajar y esperar al siguiente tren
 
-        devolver = TRANSBORDOS[actual.lineas][nuevo.lineas] #tiempo añadido del transbordo
+        devolver = tiempoTranscurrido = GRAFO[actual][nuevo]["weight"]  #tiempo añadido del transbordo
         tiempoTranscurrido = actual.g + devolver #tiempo que ha pasado desde que se ha salido de la estacion inicial
 
         return devolver

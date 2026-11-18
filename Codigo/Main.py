@@ -1,5 +1,7 @@
 from Estacion import Estacion
-from Constantes import INFO_JSON,ESTACIONES,GRAFO,VELOCIDAD_MAXIMA,TRANSBORDOS
+import matplotlib.pyplot as plt
+import networkx as nx
+from Constantes import INFO_JSON,ESTACIONES,GRAFO,VELOCIDAD_MAXIMA, setVelMax ,setTSalida
 import json
 
 #Obtener toda la infomacion de el json
@@ -21,12 +23,18 @@ for estaciones in informacion["estaciones"].values():
         lista[nuevaEstacion.lineas]=nuevaEstacion
 
 
-for conexiones in informacion["Conexiones"]:
-    GRAFO.add_edge(ESTACIONES[conexiones["salida"]][conexiones["salidaLinea"]],ESTACIONES[conexiones["destino"]][conexiones["destinoLinea"]], weigth=conexiones["peso"], tiempoHastaAqui=conexiones["TiempoHastaAqui"] )
+for conexiones in informacion["Conexiones"].values():
+    salida=ESTACIONES[conexiones["salida"]][conexiones["salidaLinea"]]
+    llegada=ESTACIONES[conexiones["destino"]][conexiones["destinoLinea"]]
+    GRAFO.add_edge(salida,llegada, weight=conexiones["peso"], tiempoHastaAqui=conexiones["TiempoHastaAqui"] )
 
-VELOCIDAD_MAXIMA = informacion["tren"]["velocidadMax"]
 
-for transbordos in informacion["transbordos"]:
-    TRANSBORDOS[transbordos["de"]][transbordos["a"]]=transbordos["tiempo"]
 
-    
+setVelMax(informacion["tren"]["velocidadMax"])
+
+
+nx.spring_layout(GRAFO, weight='weight')
+nx.draw(GRAFO,with_labels=True,)  
+plt.draw() 
+plt.show()
+plt.savefig('Grafo.png')

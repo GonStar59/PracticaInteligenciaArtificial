@@ -7,12 +7,15 @@ INFO_JSON = "Informacion/info.json"
 
 ESTACIONES = {}
 
-
-TRANSBORDOS = {}
-
 #usamos la libreria networkX
 GRAFO = nx.DiGraph()
 
 TIEMPO_DE_SALIDA = 0 # minutos
 
 VELOCIDAD_MAXIMA = 70 #km/h
+
+def setVelMax(nueva):
+    VELOCIDAD_MAXIMA = nueva
+
+def setTSalida(nuevo):
+    TIEMPO_DE_SALIDA = nuevo

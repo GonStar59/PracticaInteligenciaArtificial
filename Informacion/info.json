@@ -415,5 +415,681 @@
 
     "Conexiones":{
 
+        "CuauhteT12":{
+            "salida" : 12,
+            "salidaLinea" : 1,
+            "destino" : 12,
+            "destinoLinea" : 2,
+            "peso" : 3,
+            "TiempoHastaAqui" : 0
+        },
+        "CuauhteT21":{
+            "salida" : 12,
+            "salidaLinea" : 2,
+            "destino" : 12,
+            "destinoLinea" : 1,
+            "peso" : 3,
+            "TiempoHastaAqui" : 0
+        },
+        "FelixT13":{
+            "salida" : 14,
+            "salidaLinea" : 1,
+            "destino" : 14,
+            "destinoLinea" : 3,
+            "peso" : 3,
+            "TiempoHastaAqui" : 0
+        },
+        "FelixT31":{
+            "salida" : 14,
+            "salidaLinea" : 3,
+            "destino" : 14,
+            "destinoLinea" : 1,
+            "peso" : 3,
+            "TiempoHastaAqui" : 0
+        },
+        "GeneralT23":{
+            "salida" : 31,
+            "salidaLinea" : 2,
+            "destino" : 31,
+            "destinoLinea" : 3,
+            "peso" : 3,
+            "TiempoHastaAqui" : 0
+        },
+        "GeneralT32":{
+            "salida" : 31,
+            "salidaLinea" : 3,
+            "destino" : 31,
+            "destinoLinea" : 2,
+            "peso" : 3,
+            "TiempoHastaAqui" : 0
+        },
+
+
+
+
+
+
+        "TalleresBernabe":{
+            "salida" : 1,
+            "salidaLinea" : 1,
+            "destino" : 2,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 0
+        },
+        "BernabeModelo":{
+            "salida" : 2,
+            "salidaLinea" : 1,
+            "destino" : 3,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 2
+        },
+        "ModeloAztlan":{
+            "salida" : 3,
+            "salidaLinea" : 1,
+            "destino" : 4,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 4
+        },
+        "AztlanPeniten":{
+            "salida" : 4,
+            "salidaLinea" : 1,
+            "destino" : 5,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 6
+        },
+        "PenitenAlfonso":{
+            "salida" : 5,
+            "salidaLinea" : 1,
+            "destino" : 6,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 8
+        },
+        "AlfonsoMitras":{
+            "salida" : 6,
+            "salidaLinea" : 1,
+            "destino" : 7,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 10
+        },
+        "MitrasSimonBo":{
+            "salida" : 7,
+            "salidaLinea" : 1,
+            "destino" : 8,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 12
+        },
+        "SimonBoHospital":{
+            "salida" : 8,
+            "salidaLinea" : 1,
+            "destino" : 9,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 14
+        },
+        "HospitalEdison":{
+            "salida" : 9,
+            "salidaLinea" : 1,
+            "destino" : 10,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 16
+        },
+        "EdisonCentral":{
+            "salida" : 10,
+            "salidaLinea" : 1,
+            "destino" : 11,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 18
+        },
+        "CentralCuauhte":{
+            "salida" : 11,
+            "salidaLinea" : 1,
+            "destino" : 12,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 20
+        },
+        "CuauhteGolfo":{
+            "salida" : 12,
+            "salidaLinea" : 1,
+            "destino" : 13,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 22
+        },
+        "GolfoFelix":{
+            "salida" : 13,
+            "salidaLinea" : 1,
+            "destino" : 14,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 24
+        },
+        "FelixFundidora":{
+            "salida" : 14,
+            "salidaLinea" : 1,
+            "destino" : 15,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 26
+        },
+        "FundidoraYGriega":{
+            "salida" : 15,
+            "salidaLinea" : 1,
+            "destino" : 16,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 28
+        },
+        "YGriegaEloy":{
+            "salida" : 16,
+            "salidaLinea" : 1,
+            "destino" : 17,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 30
+        },
+        "EloyLerdo":{
+            "salida" : 17,
+            "salidaLinea" : 1,
+            "destino" : 18,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 32
+        },
+        "LerdoExposicion":{
+            "salida" : 18,
+            "salidaLinea" : 1,
+            "destino" : 19,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 34
+        },
+        
+        
+        "ExposicionLerdo":{
+            "salida" : 19,
+            "salidaLinea" : 1,
+            "destino" : 18,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 0
+        },
+        "LerdoEloy":{
+            "salida" : 18,
+            "salidaLinea" : 1,
+            "destino" : 17,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 2
+        },
+        "EloyYGriega":{
+            "salida" : 17,
+            "salidaLinea" : 1,
+            "destino" : 16,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 4
+        },
+        "YGriegaFundidora":{
+            "salida" : 16,
+            "salidaLinea" : 1,
+            "destino" : 15,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 6
+        },
+        "FundidoraFelix":{
+            "salida" : 15,
+            "salidaLinea" : 1,
+            "destino" : 14,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 8
+        },
+        "FelixGolfo":{
+            "salida" : 14,
+            "salidaLinea" : 1,
+            "destino" : 13,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 10
+        },
+        "GolfoCuauhte":{
+            "salida" : 13,
+            "salidaLinea" : 1,
+            "destino" : 12,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 12
+        },
+        "CuauhteCentral":{
+            "salida" : 12,
+            "salidaLinea" : 1,
+            "destino" : 11,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 14
+        },
+        "CentralEdison":{
+            "salida" : 11,
+            "salidaLinea" : 1,
+            "destino" : 10,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 16
+        },
+        "EdisonHospital":{
+            "salida" : 10,
+            "salidaLinea" : 1,
+            "destino" : 9,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 18
+        },
+        "HospitalSimonBo":{
+            "salida" : 9,
+            "salidaLinea" : 1,
+            "destino" : 8,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 20
+        },
+        "SimonBoMitras":{
+            "salida" : 8,
+            "salidaLinea" : 1,
+            "destino" : 7,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 22
+        },
+        "MitrasAlfonso":{
+            "salida" : 7,
+            "salidaLinea" : 1,
+            "destino" : 6,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 24
+        },
+        "AlfonsoPeniten":{
+            "salida" : 6,
+            "salidaLinea" : 1,
+            "destino" : 5,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 26
+        },
+        "PenitenAztlan":{
+            "salida" : 5,
+            "salidaLinea" : 1,
+            "destino" : 4,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 28
+        },
+        "AztlanModelo":{
+            "salida" : 4,
+            "salidaLinea" : 1,
+            "destino" : 3,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 30
+        },
+        "ModeloBernabe":{
+            "salida" : 3,
+            "salidaLinea" : 1,
+            "destino" : 2,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 32
+        },
+        "BernabeTalleres":{
+            "salida" : 2,
+            "salidaLinea" : 1,
+            "destino" : 1,
+            "destinoLinea" : 1,
+            "peso" : 2,
+            "TiempoHastaAqui" : 34
+        },
+
+        "SenderoSantiago":{
+            "salida" : 20,
+            "salidaLinea" : 2,
+            "destino" : 21,
+            "destinoLinea" : 2,
+            "peso" : 1,
+            "TiempoHastaAqui" : 0
+        },
+        "SantiagoNicolas":{
+            "salida" : 21,
+            "salidaLinea" : 2,
+            "destino" : 22,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 1
+        },
+        "NicolasAnahuac":{
+            "salida" : 22,
+            "salidaLinea" : 2,
+            "destino" : 23,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 3
+        },
+        "AnahuacUniversidad":{
+            "salida" : 23,
+            "salidaLinea" : 2,
+            "destino" : 24,
+            "destinoLinea" : 2,
+            "peso" : 3,
+            "TiempoHastaAqui" : 5
+        },
+        "UniversidadNiños":{
+            "salida" : 24,
+            "salidaLinea" : 2,
+            "destino" : 25,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 8
+        },
+        "NiñosRegina":{
+            "salida" : 25,
+            "salidaLinea" : 2,
+            "destino" : 26,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 10
+        },
+        "ReginaGeneral":{
+            "salida" : 26,
+            "salidaLinea" : 2,
+            "destino" : 27,
+            "destinoLinea" : 2,
+            "peso" : 1,
+            "TiempoHastaAqui" : 12
+        },
+        "GeneralCuauhte":{
+            "salida" : 27,
+            "salidaLinea" : 2,
+            "destino" : 12,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 13
+        },
+        "CuauhteAlameda":{
+            "salida" : 12,
+            "salidaLinea" : 2,
+            "destino" : 28,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 15
+        },
+        "AlamedaFundadores":{
+            "salida" : 28,
+            "salidaLinea" : 2,
+            "destino" : 29,
+            "destinoLinea" : 2,
+            "peso" : 1,
+            "TiempoHastaAqui" : 17
+        },
+        "FundadoresPadre":{
+            "salida" : 29,
+            "salidaLinea" : 2,
+            "destino" : 30,
+            "destinoLinea" : 2,
+            "peso" : 1,
+            "TiempoHastaAqui" : 18
+        },
+        "PadreGeneral":{
+            "salida" : 30,
+            "salidaLinea" : 2,
+            "destino" : 31,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 19
+        },
+
+
+
+        "GeneralPadre":{
+            "salida" : 31,
+            "salidaLinea" : 2,
+            "destino" : 30,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 0
+        },
+        "PadreFundadores":{
+            "salida" : 30,
+            "salidaLinea" : 2,
+            "destino" : 29,
+            "destinoLinea" : 2,
+            "peso" : 1,
+            "TiempoHastaAqui" : 2
+        },
+        "FundadoresAlameda":{
+            "salida" : 29,
+            "salidaLinea" : 2,
+            "destino" : 28,
+            "destinoLinea" : 2,
+            "peso" : 1,
+            "TiempoHastaAqui" : 3
+        },
+        "AlamedaCuauhte":{
+            "salida" : 28,
+            "salidaLinea" : 2,
+            "destino" : 12,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 4
+        },
+        "CuauhteGeneral":{
+            "salida" : 12,
+            "salidaLinea" : 2,
+            "destino" : 27,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 6
+        },
+        "GeneralRegina":{
+            "salida" : 27,
+            "salidaLinea" : 2,
+            "destino" : 26,
+            "destinoLinea" : 2,
+            "peso" : 1,
+            "TiempoHastaAqui" : 8
+        },
+        "ReginaNiños":{
+            "salida" : 26,
+            "salidaLinea" : 2,
+            "destino" : 25,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 9
+        },
+        "NiñosUniversidad":{
+            "salida" : 25,
+            "salidaLinea" : 2,
+            "destino" : 24,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 11
+        },
+        "UniversidadAnahuac":{
+            "salida" : 24,
+            "salidaLinea" : 2,
+            "destino" : 23,
+            "destinoLinea" : 2,
+            "peso" : 3,
+            "TiempoHastaAqui" : 13
+        },
+        "AnahuacNicolas":{
+            "salida" : 23,
+            "salidaLinea" : 2,
+            "destino" : 22,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 16
+        },
+        "NicolasSantiago":{
+            "salida" : 22,
+            "salidaLinea" : 2,
+            "destino" : 21,
+            "destinoLinea" : 2,
+            "peso" : 2,
+            "TiempoHastaAqui" : 18
+        },
+        "SantiagoSendero":{
+            "salida" : 21,
+            "salidaLinea" : 2,
+            "destino" : 20,
+            "destinoLinea" : 2,
+            "peso" : 1,
+            "TiempoHastaAqui" : 20
+        },
+
+
+
+        "GeneralSLucia":{
+            "salida" : 31,
+            "salidaLinea" : 3,
+            "destino" : 32,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 0
+        },
+        "SLuciaCObrera":{
+            "salida" : 32,
+            "salidaLinea" : 3,
+            "destino" : 33,
+            "destinoLinea" : 3,
+            "peso" : 1,
+            "TiempoHastaAqui" : 2
+        },
+        "CObreraFelix":{
+            "salida" : 33,
+            "salidaLinea" : 3,
+            "destino" : 14,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 3
+        },
+        "FelixMetalurgicos":{
+            "salida" : 14,
+            "salidaLinea" : 3,
+            "destino" : 34,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 5
+        },
+        "MetalurgicosCModerna":{
+            "salida" : 34,
+            "salidaLinea" : 3,
+            "destino" : 35,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 7
+        },
+        "CModernaRuiz":{
+            "salida" : 35,
+            "salidaLinea" : 3,
+            "destino" : 36,
+            "destinoLinea" : 3,
+            "peso" : 1,
+            "TiempoHastaAqui" : 9
+        },
+        "RuizLAngeles":{
+            "salida" : 36,
+            "salidaLinea" : 3,
+            "destino" : 37,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 10
+        },
+        "LAngelesHMEtropolitano":{
+            "salida" : 37,
+            "salidaLinea" : 3,
+            "destino" : 38,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 12
+        },
+
+
+
+
+
+        "HMetropolitanoLAngeles":{
+            "salida" : 38,
+            "salidaLinea" : 3,
+            "destino" : 37,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 0
+        },
+        "LAngelesRuiz":{
+            "salida" : 37,
+            "salidaLinea" : 3,
+            "destino" : 36,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 2
+        },
+        "RuizCModerna":{
+            "salida" : 36,
+            "salidaLinea" : 3,
+            "destino" : 35,
+            "destinoLinea" : 3,
+            "peso" : 1,
+            "TiempoHastaAqui" : 4
+        },
+        "CModernaMetalurgicos":{
+            "salida" : 35,
+            "salidaLinea" : 3,
+            "destino" : 34,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 5
+        },
+        "MetalurgicosFelix":{
+            "salida" : 34,
+            "salidaLinea" : 3,
+            "destino" : 14,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 7
+        },
+        "FelixCObrera":{
+            "salida" : 14,
+            "salidaLinea" : 3,
+            "destino" : 33,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 9
+        },
+        "CObreraSLucia":{
+            "salida" : 33,
+            "salidaLinea" : 3,
+            "destino" : 32,
+            "destinoLinea" : 3,
+            "peso" : 1,
+            "TiempoHastaAqui" : 11
+        },
+        "SLuciaGeneral":{
+            "salida" : 32,
+            "salidaLinea" : 3,
+            "destino" : 31,
+            "destinoLinea" : 3,
+            "peso" : 2,
+            "TiempoHastaAqui" : 12
+        }
     }
 }
