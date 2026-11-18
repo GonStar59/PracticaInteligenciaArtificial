@@ -32,9 +32,15 @@ for conexiones in informacion["Conexiones"].values():
 
 setVelMax(informacion["tren"]["velocidadMax"])
 
+pos = {node: (node.longitud, node.latitud) for node in GRAFO.nodes()}
 
-nx.spring_layout(GRAFO, weight='weight')
-nx.draw(GRAFO,with_labels=True,)  
-plt.draw() 
+plt.figure(figsize=(10, 6))
+nx.draw(GRAFO, pos=pos,with_labels=True)
 plt.show()
-plt.savefig('Grafo.png')
+
+
+#nx.spring_layout(GRAFO, weight='weight')
+#nx.draw(GRAFO,with_labels=True,)  
+#plt.draw() 
+#plt.show()
+#plt.savefig('Grafo.png')
