@@ -1,58 +1,55 @@
 from Constantes import VELOCIDAD_MAXIMA
 
 class Estacion:
-    def __init__(self, nombre, lineas, id, latitud, longitud,accesible):
+    def __init__(self, nombre, linea, id, latitud, longitud,accesible):
         self.id = id
         self.nombre = nombre
         self.latitud = latitud
         self.longitud = longitud
-        self.lineas = lineas
+        self.linea = linea
         self.coste = float('inf')  # Inicializamos el coste como infinito
         self.anterior = None  # Inicializamos la estación anterior como None
         self.accesible = accesible
 
 
     def __str__(self):
-        return f"{self.nombre} (L{self.lineas})"
+        return f"{self.nombre} (L{self.linea})"
 
-    #el coste sera el coste estimado que se tiene hasta el final 
+    # El coste sera el coste estimado que se tiene hasta el final 
     def nuevoCoste(self, coste):
         self.coste = coste
 
-    #el anteriror sera la esatcion anterior de la que se viene.
+    # El anteriror será la esatcion anterior de la que se viene
     def setAnterior(self, anterior):
         self.anterior = anterior
 
-    #Definimos comparacion de esatciones dependiendo de su coste muy simple pero es necesario para las librerias como heap
-    def __lt__(self, other):
-        if self.coste == other.coste: #para que no haya empates es por asegurar cada uno tien id distintos asi que perfecto
+    # Definimos comparacion de estaciones, es necesario para las librerias como heap
+    def __lt__(self, other): # Si podemos comparar por coste, comparamos por coste. Si no por id y si no, por linea
+        if self.coste == other.coste: 
             if(self.id == other.id):
-                return self.lineas < other.lineas
+                return self.linea < other.linea
             return self.id < other.id
-
 
         return self.coste < other.coste
 
-    #Comparamas la igualdad para que no se base en el coste por si el ocste cambia 
+    # Comparamas la igualdad para que no se base en el coste por si el coste cambia 
     def __eq__(self, other):
         if not isinstance(other,Estacion):
             return False
 
         if(self.id == other.id):
-            return self.lineas==other.lineas
+            return self.linea == other.linea
         return False
 
     def __hash__(self):
+        return hash((self.id,self.linea))
 
-        return hash((self.id,self.lineas))
-
-    def setG(self, g):
+    def setG(self, g): # Suma de las distancias (aristas) del grafo entre la velocidad máxima
         self.g = g
 
-    def getH(self, meta):
-
-        #Calculamos la distancia entre la estacion actual y la estacion final 
+    def getH(self, meta): # Heurística
+        # Calculamos la distancia entre la estacion actual y la estacion final 
         distacia = ((self.latitud - meta.latitud) ** 2 + (self.longitud - meta.longitud) ** 2) ** 0.5
 
-        #como nustra estimacion queremos q se base en el tiempo que se tarda y h tiene que ser siempre menor que el g real dividimos por la velocidad maxima
+        # Como nustra estimacion queremos que se base en el tiempo que se tarda y h tiene que ser siempre menor que el h real dividimos por la velocidad maxima
         return distacia / VELOCIDAD_MAXIMA

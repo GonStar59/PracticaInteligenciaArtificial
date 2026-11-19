@@ -7,6 +7,8 @@ INFO_JSON = "Informacion/info.json"
 
 ESTACIONES = {}
 
+ACCESIBLE = False #Hay que indicar que lo tiene que escoger el usuario 
+
 #usamos la libreria networkX
 GRAFO = nx.DiGraph()
 

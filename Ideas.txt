@@ -11,7 +11,7 @@ G distintas:
 
 
 Salir a una hora 
-Llegar antes de una hora(Miguel)
+Llegar antes de una hora (Miguel)
  (calcualamos la h desde la salida a el destino ver la H en el sitio inicial al fianl resatrle y ver si se llega a tiempo y sino restare un intervalo de tren hasta que se llege antes) 
 
 
