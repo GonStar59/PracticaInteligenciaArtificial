@@ -34,7 +34,7 @@ def A_estrella(inicio,meta,conseguirG):
     # Tanto si tenemos la opción de accesibilidad activada como sino, en esta línea seguro que nuestro inicio y nuestra meta son correctas
 
     # Como en las metas, puede haber posibles salidas distintas desde la misma estacion
-    posiblesSalidas = ESTACIONES[inicio.id] # Estaciones a las que podemos ir desde la estación inicial 
+    posiblesSalidas = ESTACIONES[inicio.id].values() # Estaciones a las que podemos ir desde la estación inicial 
     for salida in posiblesSalidas:
         # Calcularemos la h del nodo inicial y la g que es cuanto hay que esperar al siguiente tren y añadimos su suma al coste (f) del nodo inicial
         salida.setG(conseguirG(salida, salida))  # Calculamos el coste g del nodo inicial
@@ -77,12 +77,12 @@ def A_estrella(inicio,meta,conseguirG):
 def estacionMasCercana(self):
     distancia = float('inf')
     estacionCercana = None
-    for estacion in ESTACIONES:
-        dist_nueva = ((self.latitud - estacion.latitud) ** 2 + (self.longitud - estacion.longitud) ** 2) ** 0.5
-        if dist_nueva < distancia and estacion.accesible: # Si la nueva estación no es accesible, sigue sin valerme
-            distancia = dist_nueva
-            estacionCercana = estacion
+    for porLinea in ESTACIONES.values(): # Para cada una de las posibles lineas
+        for estacion in porLinea.values(): # Para cada estacion de esa linea 
+            dist_nueva = ((self.latitud - estacion.latitud) ** 2 + (self.longitud - estacion.longitud) ** 2) ** 0.5
+            if estacion.accesible and dist_nueva < distancia:
+                distancia = dist_nueva
+                estacionCercana = estacion
     return estacionCercana
-        
         
         
