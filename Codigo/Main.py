@@ -17,10 +17,10 @@ for estaciones in informacion["estaciones"].values():
     lista=ESTACIONES.get(nuevaEstacion.id)
     if lista == None:
         nuevalista={}
-        nuevalista[nuevaEstacion.lineas]=nuevaEstacion
+        nuevalista[nuevaEstacion.linea]=nuevaEstacion
         ESTACIONES[nuevaEstacion.id]=nuevalista
     else:
-        lista[nuevaEstacion.lineas]=nuevaEstacion
+        lista[nuevaEstacion.linea]=nuevaEstacion
 
 
 for conexiones in informacion["Conexiones"].values():

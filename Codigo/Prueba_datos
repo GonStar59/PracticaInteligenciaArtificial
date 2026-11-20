@@ -1,0 +1,6 @@
+import Datos
+import networkx as nx
+Datos.obtenerRuta()
+print(len(Datos.Constantes.ESTACIONES))
+print(nx.number_of_nodes(Datos.Constantes.GRAFO))
+print(nx.number_of_edges(Datos.Constantes.GRAFO))
