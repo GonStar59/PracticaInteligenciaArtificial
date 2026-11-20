@@ -26,9 +26,11 @@ for estaciones in informacion["estaciones"].values():
 for conexiones in informacion["Conexiones"].values():
     salida=ESTACIONES[conexiones["salida"]][conexiones["salidaLinea"]]
     llegada=ESTACIONES[conexiones["destino"]][conexiones["destinoLinea"]]
-    if not ACCESIBLE or salida.id != llegada.id or salida.accesible: #Si la opcion de accesibilidad está activida 
-                                                                     # solo crea aquellas aristas que no son transbordos o los transbordos accesibles
-        GRAFO.add_edge(salida,llegada, weight=conexiones["peso"], tiempoHastaAqui=conexiones["TiempoHastaAqui"] )
+    #ademas si quitas las conexiones donde la estacion no es accesible el metro sigue teniend que pasar por aqui no se pueden quitar
+    #accesible puede cambiar durante el programa o almenos esa es la idea la idea seria combrobar esat cosas cuando vas a llama a A no feura de A
+    # if not ACCESIBLE or salida.id != llegada.id or salida.accesible: #Si la opcion de accesibilidad está activida 
+    #                                                                 # solo crea aquellas aristas que no son transbordos o los transbordos accesibles
+    GRAFO.add_edge(salida,llegada, weight=conexiones["peso"], tiempoHastaAqui=conexiones["TiempoHastaAqui"] )
 
 
 setVelMax(informacion["tren"]["velocidadMax"])

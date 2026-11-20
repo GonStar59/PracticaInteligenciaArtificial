@@ -1,15 +1,17 @@
-import Constantes
+from Constantes import VELOCIDAD_MAXIMA
 
 class Estacion:
-    def __init__(self, nombre, linea, id, latitud, longitud,accesible):
+    def __init__(self, nombre, lineas, id, latitud, longitud,accesible):
         self.id = id
         self.nombre = nombre
         self.latitud = latitud
         self.longitud = longitud
-        self.linea = linea
+        self.linea = lineas
         self.coste = float('inf')  # Inicializamos el coste como infinito
         self.anterior = None  # Inicializamos la estación anterior como None
-        self.accesible = accesible
+        self.accesible = accesible 
+        self.g = 0
+        self.costeFalso = 0
 
 
     def __str__(self):
@@ -38,10 +40,11 @@ class Estacion:
             return False
 
         if(self.id == other.id):
-            return self.linea == other.linea
+            return self.linea==other.linea
         return False
 
     def __hash__(self):
+
         return hash((self.id,self.linea))
 
     def setG(self, g): # Suma de las distancias (aristas) del grafo entre la velocidad máxima
@@ -52,4 +55,5 @@ class Estacion:
         distacia = ((self.latitud - meta.latitud) ** 2 + (self.longitud - meta.longitud) ** 2) ** 0.5
 
         # Como nustra estimacion queremos que se base en el tiempo que se tarda y h tiene que ser siempre menor que el h real dividimos por la velocidad maxima
-        return distacia / Constantes.VELOCIDAD_MAXIMA
+        return distacia / VELOCIDAD_MAXIMA
+
