@@ -1,6 +1,7 @@
 # Base del algoritmo A* 
 # Segun vayamos implementando el resto de clases habra actulizarlo un poco
-from Constantes import ESTACIONES, GRAFO, ACCESIBLE
+from Constantes import ESTACIONES, GRAFO
+import Constantes
 from pqdict import pqdict # Cola de prioridad y diccionario (como heap pero puedes cambiar la prioridad)
 
 
@@ -18,7 +19,7 @@ def A_estrella(inicio,meta,conseguirG):
     # para esto usamos un hashset, que nos da complejidad constante por lo que es perfecto
     listaCerrada = set() # colección sin orden y sin elementos repetidos
 
-    if ACCESIBLE:
+    if Constantes.ACCESIBLE:
         # En el caso en el que el inicio, la meta o ambas no sean accesibles, vamos a tener que dar una ruta alternativa usando otros medios de transporte
         # y elegir un nuevo inicio, una nueva meta o ambas
         if not inicio.accesible:

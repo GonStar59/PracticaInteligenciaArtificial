@@ -17,7 +17,9 @@ TIEMPO_DE_SALIDA = 0 # minutos
 VELOCIDAD_MAXIMA = 70 #km/h
 
 def setVelMax(nueva):
+    global VELOCIDAD_MAXIMA #Hacemos referencia a que estamos modificando la variable global y no solo dentro de la función
     VELOCIDAD_MAXIMA = nueva
 
 def setTSalida(nuevo):
+    global TIEMPO_DE_SALIDA #Hacemos referencia a que estamos modificando la variable global y no solo dentro de la función
     TIEMPO_DE_SALIDA = nuevo

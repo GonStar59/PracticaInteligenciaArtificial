@@ -1,4 +1,5 @@
-from Constantes import GRAFO, TIEMPO_DE_SALIDA
+import Constantes
+from Constantes import GRAFO
 
 def conseguirG(actual, nuevo):
     # Devuelve lo que hay que sumarle al G del anterior, es el tiempo que se tarda desde la actual hasta nuevo en minutos
@@ -101,4 +102,4 @@ def esperarLinea3(horaActual,tiempoHastaAqui):
 
 def getHoraActual(tiempo):
     # Sumarle a la hora de inicio el tiempo transcurrido desde que salimos
-    return (TIEMPO_DE_SALIDA + tiempo)%(24*60) # Devolvemos la hora actual en minutos del dia
+    return (Constantes.TIEMPO_DE_SALIDA + tiempo)%(24*60) # Devolvemos la hora actual en minutos del dia

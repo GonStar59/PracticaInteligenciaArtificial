@@ -21,3 +21,8 @@ def obtenerRuta():
     else:
         lista[nuevaEstacion.lineas]=nuevaEstacion
 
+for conexiones in informacion["Conexiones"].values():
+    salida=ESTACIONES[conexiones["salida"]][conexiones["salidaLinea"]]
+    llegada=ESTACIONES[conexiones["destino"]][conexiones["destinoLinea"]]
+    #Se añaden todas las conexiones  ya que en el algoritmo de busqueda se deberían haber filtrado ya las condiciones puestas
+    GRAFO.add_edge(salida,llegada, weight=conexiones["peso"], tiempoHastaAqui=conexiones["TiempoHastaAqui"] )

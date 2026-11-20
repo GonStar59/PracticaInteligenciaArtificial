@@ -1,4 +1,4 @@
-from Constantes import VELOCIDAD_MAXIMA
+import Constantes
 
 class Estacion:
     def __init__(self, nombre, linea, id, latitud, longitud,accesible):
@@ -52,4 +52,4 @@ class Estacion:
         distacia = ((self.latitud - meta.latitud) ** 2 + (self.longitud - meta.longitud) ** 2) ** 0.5
 
         # Como nustra estimacion queremos que se base en el tiempo que se tarda y h tiene que ser siempre menor que el h real dividimos por la velocidad maxima
-        return distacia / VELOCIDAD_MAXIMA
+        return distacia / Constantes.VELOCIDAD_MAXIMA
