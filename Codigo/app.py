@@ -29,7 +29,10 @@ def eliminar_tildes(nombre):
 def nombre_estacion(id_estacion):
     #Como al poner el id nos da todos los elementos estacion como lineas de metro haya en esa estacion cogemos 
     # la primera que nos sale pues todas tienen el mismo nombre.
-    return next(iter(Constantes.ESTACIONES[id_estacion].values())).nombre
+    if id_estacion==None:
+        return "-Selecciona una estación-"
+    else:
+        return next(iter(Constantes.ESTACIONES[id_estacion].values())).nombre
 
 def nombre_estacion_sin_tildes(id_estacion):
     return eliminar_tildes(nombre_estacion(id_estacion))
@@ -37,5 +40,22 @@ def nombre_estacion_sin_tildes(id_estacion):
 #Creamos una lista con las estaciones ordenadas por nombre
 estaciones_ordenadas = sorted(Constantes.ESTACIONES.keys(), key=nombre_estacion_sin_tildes)
 
-listaEstaciones=[None] + estaciones__ordenadas
+lista_Estaciones=[None] + estaciones_ordenadas
+
+def intercambiar_estaciones():
+    st.session_state.origen, st.session_state.destino = st.session_state.destino, st.session_state.origen
+
+def limpiar_seleccion():
+    st.session_state.origen = None
+    st.session_state.destino = None
+
+with st.sidebar:
+    st.title("Selecciona tu ruta" )
+    st.selectbox("Estación de origen", lista_Estaciones, key="origen", format_func=nombre_estacion)
+    st.selectbox("Estación de destino", lista_Estaciones, key="destino", format_func=nombre_estacion)
+    a, b = st.columns(2)
+    a.button("Intercambiar", on_click=intercambiar_estaciones)
+    b.button("Limpiar", on_click=limpiar_seleccion)
+    st.caption("También puedes seleccionar las estaciones en el mapa")
+
 
