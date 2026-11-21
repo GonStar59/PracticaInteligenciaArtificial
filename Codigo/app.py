@@ -1,7 +1,11 @@
+import zoneinfo
+
 import streamlit as st
 import Datos
 import Constantes
 import unicodedata
+from datetime import datetime, time
+from zoneinfo import ZoneInfo
 
 #Informacion de pestaña
 st.set_page_config(page_title="Metro Monterrey", page_icon=":subway:", layout="wide")
@@ -49,13 +53,29 @@ def limpiar_seleccion():
     st.session_state.origen = None
     st.session_state.destino = None
 
+
+
 with st.sidebar:
     st.title("Selecciona tu ruta" )
+    st.caption("También puedes seleccionar las estaciones en el mapa")
     st.selectbox("Estación de origen", lista_Estaciones, key="origen", format_func=nombre_estacion)
     st.selectbox("Estación de destino", lista_Estaciones, key="destino", format_func=nombre_estacion)
     a, b = st.columns(2)
     a.button("Intercambiar", on_click=intercambiar_estaciones)
     b.button("Limpiar", on_click=limpiar_seleccion)
-    st.caption("También puedes seleccionar las estaciones en el mapa")
+    st.subheader("Opciones de viaje")
+    hora_salida = st.time_input("Hora de salida", key="hora_salida", value=None, step=60)
+    st.toggle("Adaptada a movilidad reducida", value=False, key="accesibilidad_cliente")
+    st.toggle("Evitar trasbordos", value=False, key="evitar_trasbordos")
 
-
+#si no se ha puesto hora se pone la actual de Monterrey
+if hora_salida is None:
+    minutos_salida = datetime.now(zoneinfo.ZoneInfo("America/Monterrey")).hour*60+datetime.now(zoneinfo.ZoneInfo("America/Monterrey")).minute
+else: 
+    minutos_salida=hora_salida.hour*60+hora_salida.minute
+    
+opciones_de_viaje = {
+    "accesibilidad_cliente": st.session_state.accesibilidad_cliente,
+    "hora_salida": minutos_salida,
+    "evitar_trasbordos": st.session_state.evitar_trasbordos
+}
