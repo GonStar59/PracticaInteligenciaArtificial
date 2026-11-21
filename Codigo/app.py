@@ -6,6 +6,8 @@ import Constantes
 import unicodedata
 from datetime import datetime, time
 from zoneinfo import ZoneInfo
+import folium
+from streamlit_folium import st_folium
 
 #Informacion de pestaña
 st.set_page_config(page_title="Metro Monterrey", page_icon=":subway:", layout="wide")
@@ -30,13 +32,18 @@ def eliminar_tildes(nombre):
     return unicodedata.normalize('NFD', nombre).encode('ascii', 'ignore').decode('utf-8').lower()
 
 #Sacamos el nombre de la estacion con su id
+def nodo_estacion(id_estacion):
+    #Como al poner el id nos da todos los elementos estacion como lineas de metro haya en esa estacion cogemos 
+    # la primera que nos sale pues todas tienen el mismo nombre.
+   return next(iter(Constantes.ESTACIONES[id_estacion].values()))
+
 def nombre_estacion(id_estacion):
     #Como al poner el id nos da todos los elementos estacion como lineas de metro haya en esa estacion cogemos 
     # la primera que nos sale pues todas tienen el mismo nombre.
     if id_estacion==None:
         return "-Selecciona una estación-"
     else:
-        return next(iter(Constantes.ESTACIONES[id_estacion].values())).nombre
+        return nodo_estacion(id_estacion).nombre
 
 def nombre_estacion_sin_tildes(id_estacion):
     return eliminar_tildes(nombre_estacion(id_estacion))
@@ -53,7 +60,12 @@ def limpiar_seleccion():
     st.session_state.origen = None
     st.session_state.destino = None
 
-
+#colores de lineas de metro
+colores_lineas = {
+    1: "#FFFF00",  # Amarillo
+    2: "#00FF00",  # Verde
+    3: "#FF0000",  # Rojo  
+}
 
 with st.sidebar:
     st.title("Selecciona tu ruta" )
@@ -79,3 +91,51 @@ opciones_de_viaje = {
     "hora_salida": minutos_salida,
     "evitar_trasbordos": st.session_state.evitar_trasbordos
 }
+
+#Creacion del mapa
+def crear_mapa(id_origen, id_destino, ruta):
+    # Crear un mapa centrado en Monterrey
+    mapa = folium.Map(location=[25.6866, -100.3161], zoom_start=12, tiles='OpenStreetMap')
+
+    for salida, llegada in Constantes.GRAFO.edges():
+        if salida.id == llegada.id:
+            continue  #Es un trasbordo, no se dibuja
+        folium.PolyLine(
+            locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
+            color=colores_lineas[salida.linea],
+            weight=6,
+            opacity=0.9,
+            tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
+        ).add_to(mapa)
+    for id_estacion in Constantes.ESTACIONES.keys():
+        estacion = nodo_estacion(id_estacion)
+        if id_estacion == id_origen:
+            color = 'green'
+            radius = 10
+        elif id_estacion == id_destino:
+            color = 'red'
+            radius = 10
+        else:
+            color = 'black'
+            radius = 5
+        text = estacion.nombre
+        if estacion.accesible:
+            text += "♿"
+        folium.CircleMarker(
+            location=(estacion.latitud, estacion.longitud),
+            radius=radius,
+            color=color,
+            weight=2,
+            fill=True,
+            fill_color=color,
+            fill_opacity=1,
+            tooltip=text
+        ).add_to(mapa)
+    return mapa
+
+c1, c2 = st.columns([3,2])
+with c1:
+    salida_mapa=st_folium(crear_mapa(st.session_state.origen, st.session_state.destino, None), width=700, height=600, returned_objects=[])
+with c2:
+    st.subheader("Ruta a tomar")
+    st.info("Selecciona una estación de origen y una estación de destino para calcular su ruta.")
