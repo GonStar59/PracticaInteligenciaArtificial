@@ -17,6 +17,12 @@ Llegar antes de una hora (Miguel)
 
 Interfaz con React + (Todos empieza Angelina y Lucia)
 
-Funcion obtener ruta que calcule desde la base todo
+Funcion obtener ruta que calcule desde la base todo (Daniel)
 
-Funcion para obtener la ruta desde el nodo final 
+Funcion para obtener la ruta desde el nodo final (Andrea)
+
+Leerese ese pdf y poner si la estacion es accesible o no (Miguel) si tiene ascesor o salva escaleras accesible ignoramos si funciona actualmente
+
+En la interfaz añadir click en mapa y hacer ruta tipo google maps (Angelina)
+
+Memoria (Lucia y Maria)
