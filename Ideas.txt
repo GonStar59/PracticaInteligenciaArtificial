@@ -16,3 +16,7 @@ Llegar antes de una hora (Miguel)
 
 
 Interfaz con React + (Todos empieza Angelina y Lucia)
+
+Funcion obtener ruta que calcule desde la base todo
+
+Funcion para obtener la ruta desde el nodo final 
