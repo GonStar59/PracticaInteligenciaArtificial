@@ -95,7 +95,7 @@ opciones_de_viaje = {
 #Creacion del mapa
 def crear_mapa(id_origen, id_destino, ruta):
     # Crear un mapa centrado en Monterrey
-    mapa = folium.Map(location=[25.6866, -100.3161], zoom_start=12, tiles='OpenStreetMap')
+    mapa = folium.Map(location=[25.6866, -100.3161], zoom_start=12, tiles='Esri.WorldGrayCanvas')
 
     for salida, llegada in Constantes.GRAFO.edges():
         if salida.id == llegada.id:
