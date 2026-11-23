@@ -425,12 +425,12 @@
         "12": {
             "de":1,
             "a":2,
-            "tiempo": 3
+            "tiempo": 5
         },
         "21": {
             "de":2,
             "a":1,
-            "tiempo": 3
+            "tiempo": 5
         },
         "13": {
             "de":1,
@@ -445,12 +445,12 @@
         "23": {
             "de":2,
             "a":3,
-            "tiempo": 3
+            "tiempo": 0
         },
         "32": {
             "de":3,
             "a":2,
-            "tiempo": 3
+            "tiempo": 0
         }
     },
 
@@ -461,7 +461,7 @@
             "salidaLinea" : 1,
             "destino" : 12,
             "destinoLinea" : 2,
-            "peso" : 3,
+            "peso" : 5,
             "TiempoHastaAqui" : 0
         },
         "CuauhteT21":{
@@ -469,7 +469,7 @@
             "salidaLinea" : 2,
             "destino" : 12,
             "destinoLinea" : 1,
-            "peso" : 3,
+            "peso" : 5,
             "TiempoHastaAqui" : 0
         },
         "FelixT13":{
@@ -493,7 +493,7 @@
             "salidaLinea" : 2,
             "destino" : 31,
             "destinoLinea" : 3,
-            "peso" : 3,
+            "peso" : 0,
             "TiempoHastaAqui" : 0
         },
         "GeneralT32":{
@@ -501,7 +501,7 @@
             "salidaLinea" : 3,
             "destino" : 31,
             "destinoLinea" : 2,
-            "peso" : 3,
+            "peso" : 0,
             "TiempoHastaAqui" : 0
         },
 
