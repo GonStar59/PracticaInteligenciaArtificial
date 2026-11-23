@@ -1,4 +1,4 @@
-from Constantes import GRAFO, TIEMPO_DE_SALIDA
+import Constantes 
 
 def conseguirG(actual, nuevo):
     # Devuelve lo que hay que sumarle al G del anterior, es el tiempo que se tarda desde la actual hasta nuevo en minutos
@@ -9,15 +9,15 @@ def conseguirG(actual, nuevo):
         return 0
 
     if actual.id == nuevo.id: # Tenemos que hacer transbordo, hay que bajar y esperar al siguiente tren
-        return GRAFO[actual][nuevo]["weight"]  #Tiempo del transbordo 
+        return Constantes.GRAFO[actual][nuevo]["weight"]  #Tiempo del transbordo 
 
     #en el resto de casos ya estamos dentro del tren no hay que esperar a por el 
 
     #obtener cuanto se tarda en llegar a la siguiente estacion
     #Buscamos simepre cuando pasa el sigiente tren como todos los nuemros son enteros no errores de redondeo asi que si ya esats en el tren el tiempo al siguente tren es 0 
     #Como la complejidad es contante tampoco pasa mucho por hacerlo cada vez
-    tiemporTranscurrido = esperarTren(actual,nuevo,actual.g) #tiempo que hay que esperar al tren en la estacion actual
-    tiempoTranscurrido =+ GRAFO[actual][nuevo]["weight"] #tiempo que se tarda en llegar a la siguiente estacion
+    tiempoTranscurrido = esperarTren(actual,nuevo,actual.g) #tiempo que hay que esperar al tren en la estacion actual
+    tiempoTranscurrido += Constantes.GRAFO[actual][nuevo]["weight"] #tiempo que se tarda en llegar a la siguiente estacion
 
     return tiempoTranscurrido
 
@@ -29,42 +29,45 @@ def esperarTren(paradaSalida, paradaDestino, tiempoTranscurrido):
     # En la linea 2, si crece vamos hacia General, si no hacia Sendero. Como comparte el id con uno de la linea 1 tiene el id de la linea 1 lo cambiamos momentaneamente para que este colocado
     # En la linea 3,  si crece es hacia hospital sino hacia General zaragoza
     # Pero de esto dejamos que se encarge el grafo
-    tiempoHastaAqui = GRAFO[paradaSalida][paradaDestino]["tiempoHastaAqui"] # Tiempo que tardamos entre parada de salida y parada de destino
+    tiempoHastaAqui = Constantes.GRAFO[paradaSalida][paradaDestino]["tiempoHastaAqui"] # Tiempo que tardamos entre parada de salida y parada de destino
 
     # Obtener en que intervalo de trenes estamos y cuando pasa el siguiente tren
-    if paradaSalida.linea == 1 or paradaSalida.linea == 2:
-        devolver = esperarLinea1y2(horaActual,tiempoHastaAqui)
-    else:
-        devolver = esperarLinea3(horaActual,tiempoHastaAqui)
+    if paradaSalida.linea == 1:
+        devolver = esperarLinea1(horaActual,tiempoHastaAqui)
+    else:#la linea 2 y la 3 son realmente la misma
+        devolver = esperarLinea2y3(horaActual,tiempoHastaAqui)
 
     return devolver
 
 
 
-def esperarLinea1y2(horaActual,tiempoHastaAqui): #es igual en ambas lineas
+def esperarLinea1(horaActual,tiempoHastaAqui): #es igual en ambas lineas
     #La funcion calcula cuanto hay que esperar al tren en la estacion parada devuelve el tiempo que hay que esperara en min 
+
     horaPorEstacion = horaActual - tiempoHastaAqui #hora que es en la estacion de salida 
+
+    #Pasa alrededor de cada 5 minutos en hora punta y alredodror de cada 7 en hora no punta y el ultimo tren esta fijo
     
-    if horaPorEstacion >= 5*60 and horaPorEstacion < 10*60:#cada 10 min el tren
+    if horaPorEstacion >= 5*60 and horaPorEstacion < 10*60:#cada 5 min el tren
         #coger el siguiente tren 
         normalizar = horaPorEstacion - 5*60 # Tiempo entre el incio de la franja horaria y la horaPorEstación
-        tiempoHastaSiguienteTren = (-normalizar % 10) 
-        # (-normalizar % 10) da 0 si normalizar multiplo de diez y sino da 10-(normalizar%10)
+        tiempoHastaSiguienteTren = (-normalizar % 5) 
+        # (-normalizar % 5) da 0 si normalizar multiplo de 5 y sino da 5-(normalizar%5)
 
-    elif horaPorEstacion >= 10*60 and horaPorEstacion < (14*60+30):#cada 15 min el tren
+    elif horaPorEstacion >= 10*60 and horaPorEstacion < (14*60+30):#cada 7 min el tren
 
         #coger el siguiente tren 
         normalizar = horaPorEstacion - 10*60
-        tiempoHastaSiguienteTren = (-normalizar % 15)
+        tiempoHastaSiguienteTren = (-normalizar % 7)
 
-    elif horaPorEstacion >= (14*60+30) and horaPorEstacion < (22*60+30):#cada 10 min el tren
+    elif horaPorEstacion >= (14*60+30) and horaPorEstacion < (22*60+30):#cada 5 min el tren
         #coger el siguiente tren 
         normalizar = horaPorEstacion - (14*60+30)
-        tiempoHastaSiguienteTren = (-normalizar % 10)
-    elif horaPorEstacion >= (22*60+30) and horaPorEstacion < (23*60+45):#cada 15 min el tren
+        tiempoHastaSiguienteTren = (-normalizar % 5)
+    elif horaPorEstacion >= (22*60+30) and horaPorEstacion < (23*60+45):#cada 7 min el tren
         #coger el siguiente tren 
         normalizar = horaPorEstacion - (22*60+30)
-        tiempoHastaSiguienteTren = (-normalizar % 15)
+        tiempoHastaSiguienteTren = (-normalizar % 7)
 
     elif horaPorEstacion >= (23*60+45) and horaPorEstacion <= (23*60+55):#cada 10 min el tren
         #coger el siguiente tren 
@@ -80,14 +83,16 @@ def esperarLinea1y2(horaActual,tiempoHastaAqui): #es igual en ambas lineas
     return tiempoHastaSiguienteTren
 
 
-def esperarLinea3(horaActual,tiempoHastaAqui):
+def esperarLinea2y3(horaActual,tiempoHastaAqui):
     #implementar la funcion que calcula cuanto hay que esperar al tren en la estacion parada devuelve el tiempo que hay que esperara en min 
     horaPorEstacion = horaActual - tiempoHastaAqui #hora que es en la estacion de salida 
+
+    #Pasa alrededor de cada 7 minutos el tren unidaos la linea 2 y 3 
     
-    if horaPorEstacion >= 5*60 and horaPorEstacion < (23*60+45):#cada 15 min el tren
+    if horaPorEstacion >= 5*60 and horaPorEstacion < (23*60+45):#cada 7 min el tren
         #coger el siguiente tren 
         normalizar = horaPorEstacion - 5*60
-        tiempoHastaSiguienteTren = (-normalizar % 15)
+        tiempoHastaSiguienteTren = (-normalizar % 7)
 
     elif horaPorEstacion >= (23*60+45) and horaPorEstacion <= (23*60+55):#cada 10 min el tren
         #coger el siguiente tren 
@@ -105,4 +110,4 @@ def esperarLinea3(horaActual,tiempoHastaAqui):
 
 def getHoraActual(tiempo):
     # Sumarle a la hora de inicio el tiempo transcurrido desde que salimos
-    return (TIEMPO_DE_SALIDA + tiempo)%(24*60) # Devolvemos la hora actual en minutos del dia
+    return (Constantes.TIEMPO_DE_SALIDA + tiempo)%(24*60) # Devolvemos la hora actual en minutos del dia

@@ -1,6 +1,4 @@
-from Ggeneral import conseguirG
-
-def gTransbordosPenalizados(actual,nuevo):
+def gTransbordosPenalizados(actual,nuevo,conseguirG):
     penalizacion = 0
     #Penalizar los transbordos
 

@@ -1,4 +1,5 @@
-from Constantes import VELOCIDAD_MAXIMA
+import Constantes
+import geopy.distance 
 
 class Estacion:
     def __init__(self, nombre, lineas, id, latitud, longitud,accesible):
@@ -52,8 +53,8 @@ class Estacion:
 
     def getH(self, meta): # Heurística
         # Calculamos la distancia entre la estacion actual y la estacion final 
-        distacia = ((self.latitud - meta.latitud) ** 2 + (self.longitud - meta.longitud) ** 2) ** 0.5
+        distacia = geopy.distance.geodesic((self.latitud,self.longitud),(meta.latitud,meta.longitud)).km
 
         # Como nustra estimacion queremos que se base en el tiempo que se tarda y h tiene que ser siempre menor que el h real dividimos por la velocidad maxima
-        return distacia / VELOCIDAD_MAXIMA
+        return distacia *60 / Constantes.VELOCIDAD_MAXIMA
 
