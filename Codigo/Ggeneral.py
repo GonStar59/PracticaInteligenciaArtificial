@@ -44,7 +44,7 @@ def esperarTren(paradaSalida, paradaDestino, tiempoTranscurrido):
 def esperarLinea1(horaActual,tiempoHastaAqui): #es igual en ambas lineas
     #La funcion calcula cuanto hay que esperar al tren en la estacion parada devuelve el tiempo que hay que esperara en min 
 
-    horaPorEstacion = horaActual - tiempoHastaAqui #hora que es en la estacion de salida 
+    horaPorEstacion = restarHoras(horaActual,tiempoHastaAqui) #hora que es en la estacion de salida 
 
     #Pasa alrededor de cada 5 minutos en hora punta y alredodror de cada 7 en hora no punta y el ultimo tren esta fijo
     
@@ -69,7 +69,7 @@ def esperarLinea1(horaActual,tiempoHastaAqui): #es igual en ambas lineas
         normalizar = horaPorEstacion - (22*60+30)
         tiempoHastaSiguienteTren = (-normalizar % 7)
 
-    elif horaPorEstacion >= (23*60+45) and horaPorEstacion <= (23*60+55):#cada 10 min el tren
+    elif horaPorEstacion >= (23*60+45) and horaPorEstacion <= (23*60+55):#cada 10 min el tren el ultimo tren llega a la estacion final alrededor de y media a y 31  la hora de cierre 
         #coger el siguiente tren 
         normalizar = horaPorEstacion - (23*60+45)
         tiempoHastaSiguienteTren = (-normalizar % 10)
@@ -85,22 +85,17 @@ def esperarLinea1(horaActual,tiempoHastaAqui): #es igual en ambas lineas
 
 def esperarLinea2y3(horaActual,tiempoHastaAqui):
     #implementar la funcion que calcula cuanto hay que esperar al tren en la estacion parada devuelve el tiempo que hay que esperara en min 
-    horaPorEstacion = horaActual - tiempoHastaAqui #hora que es en la estacion de salida 
+    horaPorEstacion = restarHoras(horaActual,tiempoHastaAqui) #hora que es en la estacion de salida 
 
     #Pasa alrededor de cada 7 minutos el tren unidaos la linea 2 y 3 
     
-    if horaPorEstacion >= 5*60 and horaPorEstacion < (23*60+45):#cada 7 min el tren
+    if horaPorEstacion >= 5*60 and horaPorEstacion <= (23*60+54):#cada 7 min el tren y de tal manera que el ultimo tren llega antes de y media
         #coger el siguiente tren 
         normalizar = horaPorEstacion - 5*60
         tiempoHastaSiguienteTren = (-normalizar % 7)
 
-    elif horaPorEstacion >= (23*60+45) and horaPorEstacion <= (23*60+55):#cada 10 min el tren
-        #coger el siguiente tren 
-        normalizar = horaPorEstacion - (23*60+45)
-        tiempoHastaSiguienteTren = (-normalizar % 10)
-
     else:#hasta las 5 de la mañana no hay trenes
-        if horaPorEstacion > 23*60+55:
+        if horaPorEstacion > 23*60+54:
             tiempoHastaSiguienteTren = (24*60 - horaPorEstacion) + 5*60
         else:
             tiempoHastaSiguienteTren = 5*60 - horaPorEstacion
@@ -111,3 +106,7 @@ def esperarLinea2y3(horaActual,tiempoHastaAqui):
 def getHoraActual(tiempo):
     # Sumarle a la hora de inicio el tiempo transcurrido desde que salimos
     return (Constantes.TIEMPO_DE_SALIDA + tiempo)%(24*60) # Devolvemos la hora actual en minutos del dia
+
+def restarHoras(temp1, temp2):
+
+    return (temp1-temp2)%(24*60)
