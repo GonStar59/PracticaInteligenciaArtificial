@@ -1,3 +1,5 @@
+from datetime import date
+
 import networkx as nx
 
 #lo optimo seria pasar las informacion del json que tenmos a este codigo para que el resto de clase puedan imprortar comodamente las contantes 
@@ -12,9 +14,14 @@ ACCESIBLE = False #Hay que indicar que lo tiene que escoger el usuario
 #usamos la libreria networkX
 GRAFO = nx.DiGraph()
 
+DIA_SALIDA = date.min
 TIEMPO_DE_SALIDA = 0 # minutos
 
 VELOCIDAD_MAXIMA = 70 #km/h
+
+def setDSalida(nuevo):
+    global DIA_SALIDA
+    DIA_SALIDA = nuevo
 
 def setVelMax(nueva):
     global VELOCIDAD_MAXIMA #Hacemos referencia a que estamos modificando la variable global y no solo dentro de la función
