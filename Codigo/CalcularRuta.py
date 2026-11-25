@@ -1,0 +1,64 @@
+from functools import partial
+from Algoritmo import A_estrella
+import Constantes
+from Gaccesible import gAccesible
+from Ggeneral import conseguirG
+from Gtransbordos import gTransbordosPenalizados
+
+def calcular_ruta(origen_id , destino_id, opciones):
+
+    #Obtener una estacion de salida
+    origen = next(iter(Constantes.ESTACIONES[origen_id].values()))
+    destino = next(iter(Constantes.ESTACIONES[destino_id].values()))
+
+    gDar = conseguirG
+
+    accesible = opciones["accesibilidad_cliente"]
+    penalizarTransbordos = opciones["evitar_trasbordos"]
+    tiempo_andandoInicio = 0
+    tiempo_andandoFinal = 0
+    if accesible:
+        #Comprobaciones necesarias si estamos aqui
+        #En el caso en el que el inicio, la meta o ambas no sean accesibles, vamos a tener que dar una ruta alternativa usando otros medios de transporte
+            # y elegir un nuevo inicio, una nueva meta o ambas
+        if not origen.accesible:
+            # Buscamos la estación más cercana en metros a la estación inicial
+            nuevoInicio, tiempo_andandoInicio = estacionMasCercana(origen)
+            print(f"La estación {origen.nombre} no es accesible, desplacese hasta la estación {nuevoInicio.nombre} con un transporte alternativo para comenzar su viaje")
+            origen = nuevoInicio
+        if not destino.accesible:
+            nuevaMeta, tiempo_andandoFinal = estacionMasCercana(destino)
+            print(f"La estación {destino.nombre} no es accesible, desplacese desde la estación {nuevaMeta.nombre} con un transporte alternativo para finalizar su viaje")
+            destino = nuevaMeta
+
+
+        
+        gDar = gAccesible
+
+    if penalizarTransbordos:
+
+        gDar = partial(gTransbordosPenalizados,conseguirG=gDar)
+        
+    if opciones["llegar_antes"]:
+        nodoFinal  #completar con metodo de miguel
+    else :
+        Constantes.setDSalida(opciones["dia_salida"])
+        Constantes.setTSalida(opciones["hora_salida"]+tiempo_andandoInicio)#estimacion de cuandos e sale realmente si se va en silla de ruedas
+        nodoFinal = A_estrella(origen,destino,gDar)
+
+
+    #Devolver lo necesario para dibujarlo
+    return nodoFinal
+
+
+
+def estacionMasCercana(origen):
+    temp = float('inf')
+    estacionCercana = None
+    for porLinea in Constantes.ESTACIONES.values(): # Para cada una de las posibles lineas
+        for estacion in porLinea.values(): # Para cada estacion de esa linea 
+            temp_nuevo = estacion.getH(origen)
+            if estacion.accesible and temp_nuevo < temp:
+                temp = temp_nuevo
+                estacionCercana = estacion
+    return (estacionCercana , (temp*Constantes.VELOCIDAD_MAXIMA /60)*(2000/60))
