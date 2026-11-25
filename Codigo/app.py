@@ -4,7 +4,7 @@ import streamlit as st
 import Datos
 import Constantes
 import unicodedata
-from datetime import datetime, time
+from datetime import datetime, time ,date
 from zoneinfo import ZoneInfo
 import folium
 from streamlit_folium import st_folium
@@ -76,7 +76,18 @@ with st.sidebar:
     a.button("Intercambiar", on_click=intercambiar_estaciones)
     b.button("Limpiar", on_click=limpiar_seleccion)
     st.subheader("Opciones de viaje")
-    hora_salida = st.time_input("Hora de salida", key="hora_salida", value=None, step=60)
+    LlegarantesActivado = st.toggle("Llegar antes de: ",key="llegar_antes",value=False)
+
+if LlegarantesActivado:
+    etiqHora = "Hora de llegada"
+    etiqDia = "Dia de llegada"
+else:
+    etiqHora = "Hora de salida"
+    etiqDia = "Dia de salida"
+
+with st.sidebar:  
+    hora_salida = st.time_input(etiqHora, key="hora_salida", value=None, step=60)
+    st.date_input(etiqDia,key="dia_salida", value=date.today(),format="DD/MM/YYYY")
     st.toggle("Adaptada a movilidad reducida", value=False, key="accesibilidad_cliente")
     st.toggle("Evitar trasbordos", value=False, key="evitar_trasbordos")
 
@@ -89,7 +100,9 @@ else:
 opciones_de_viaje = {
     "accesibilidad_cliente": st.session_state.accesibilidad_cliente,
     "hora_salida": minutos_salida,
-    "evitar_trasbordos": st.session_state.evitar_trasbordos
+    "dia_salida":st.session_state.dia_salida,
+    "evitar_trasbordos": st.session_state.evitar_trasbordos,
+    "llegar_antes": st.session_state.llegar_antes
 }
 
 #Creacion del mapa
