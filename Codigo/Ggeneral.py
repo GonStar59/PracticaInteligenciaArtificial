@@ -54,20 +54,22 @@ def esperarLinea1(horaActual,tiempoHastaAqui): #es igual en ambas lineas
         tiempoHastaSiguienteTren = (-normalizar % 5) 
         # (-normalizar % 5) da 0 si normalizar multiplo de 5 y sino da 5-(normalizar%5)
 
-    elif horaPorEstacion >= 10*60 and horaPorEstacion < (14*60+30):#cada 7 min el tren
+    elif horaPorEstacion >= 10*60 and horaPorEstacion < (14*60+30):#cada 7,5 min el tren se tiene que hacer un pcoo de redondeo pero que cuadre para q no falle y te diga el programa que esepres cuando no
 
         #coger el siguiente tren 
         normalizar = horaPorEstacion - 10*60
-        tiempoHastaSiguienteTren = (-normalizar % 7)
+        normalizar = normalizar*2
+        tiempoHastaSiguienteTren = (-normalizar % 15)//2
 
     elif horaPorEstacion >= (14*60+30) and horaPorEstacion < (22*60+30):#cada 5 min el tren
         #coger el siguiente tren 
         normalizar = horaPorEstacion - (14*60+30)
         tiempoHastaSiguienteTren = (-normalizar % 5)
-    elif horaPorEstacion >= (22*60+30) and horaPorEstacion < (23*60+45):#cada 7 min el tren
+    elif horaPorEstacion >= (22*60+30) and horaPorEstacion < (23*60+45):#cada 7,5 min el tren
         #coger el siguiente tren 
         normalizar = horaPorEstacion - (22*60+30)
-        tiempoHastaSiguienteTren = (-normalizar % 7)
+        normalizar = normalizar*2
+        tiempoHastaSiguienteTren = (-normalizar % 15)//2
 
     elif horaPorEstacion >= (23*60+45) and horaPorEstacion <= (23*60+55):#cada 10 min el tren el ultimo tren llega a la estacion final alrededor de y media a y 31  la hora de cierre 
         #coger el siguiente tren 
