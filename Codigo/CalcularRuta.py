@@ -4,6 +4,7 @@ import Constantes
 from Gaccesible import gAccesible
 from Ggeneral import conseguirG
 from Gtransbordos import gTransbordosPenalizados
+import math
 
 def calcular_ruta(origen_id , destino_id, opciones):
 
@@ -42,11 +43,26 @@ def calcular_ruta(origen_id , destino_id, opciones):
         gDar = partial(gTransbordosPenalizados,conseguirG=gDar)
         
     if opciones["llegar_antes"]:
-        nodoFinal  #completar con metodo de miguel
+        def calcularA_estrella(origen, destino, dia, hora, conseguirG):
+            Constantes.setDSalida(dia)
+            Constantes.setTSalida(hora - tiempo_andandoFinal)
+            return(A_estrella(origen, destino, conseguirG))
+
+        # Primera estimación con getH, retrocedo iterativamente despues
+        tiempo_antes = math.floor(origen.getH(destino))
+        nodo = calcularA_estrella(origen, destino, opciones["dia_salida"], opciones["hora_salida"] - tiempo_antes, gDar)
+
+        tiempo_llegada = nodo.g
+        while (tiempo_llegada > tiempo_antes):
+            tiempo_antes = tiempo_llegada
+            nodo = calcularA_estrella(origen, destino, opciones["dia_salida"], opciones["hora_salida"] - tiempo_antes, gDar)
+            tiempo_llegada = nodo.g
+
+        nodoFinal = nodo
     else :
         Constantes.setDSalida(opciones["dia_salida"])
         Constantes.setTSalida(opciones["hora_salida"]+tiempo_andandoInicio)#estimacion de cuandos e sale realmente si se va en silla de ruedas
-        nodoFinal = A_estrella(origen,destino,gDar)
+        nodoFinal = A_estrella(origen, destino, gDar)
 
 
     #Devolver lo necesario para dibujarlo
