@@ -25,7 +25,7 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
 
         tramoActual.insert(0,cursor)
 
-        if cursor.anterior is None (cursor.id == cursor.anterior.id) :
+        if cursor.anterior is None or (cursor.id == cursor.anterior.id) :
             #es un trasborod lo que viene ahora o se acabo
             if cursor.anterior is not None:
                 #insertar la info del tranbordo
