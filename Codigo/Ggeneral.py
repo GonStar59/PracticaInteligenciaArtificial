@@ -142,8 +142,8 @@ def esperarLinea2y3(horaActual,tiempoHastaAqui):
 
 def getHoraActual(tiempo):
     # Sumarle a la hora de inicio el tiempo transcurrido desde que salimos
-    devolver = datetime.combine(Constantes.DIA_SALIDA,time(Constantes.TIEMPO_DE_SALIDA//60,Constantes.TIEMPO_DE_SALIDA%60))
-    devolver = devolver + timedelta(minutes=tiempo)
+    devolver = datetime.combine(Constantes.DIA_SALIDA,time.min)
+    devolver = devolver + timedelta(minutes=tiempo+Constantes.TIEMPO_DE_SALIDA)
 
     return devolver #devolver la nueva fecha
 
