@@ -56,13 +56,14 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
     if(andarAntes != 0 ):
         transbordoDict = {}
         transbordoDict["tiempo"] = andarAntes
-        transbordoDict["tipo"] = "transbordo"
+        transbordoDict["horaSalida"] = listaInfo[0]["horaSalida"]-timedelta(minutes=andarAntes)
+        transbordoDict["tipo"] = "andar"
         listaInfo.insert(0,transbordoDict)
     
     if(andarDespues != 0 ):
         transbordoDict = {}
         transbordoDict["tiempo"] = andarDespues
-        transbordoDict["tipo"] = "transbordo"
+        transbordoDict["tipo"] = "andar"
         listaInfo.append(transbordoDict)
      
 
@@ -77,6 +78,6 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
         "transbordos": transbordos,
         "listaInfo": listaInfo,
         "hora_salida": listaInfo[0]["horaSalida"],  # datetime de salida del origen
-        "hora_llegada": inicio + timedelta(minutes=nodo.g),         # datetime de llegada al destino
+        "hora_llegada": inicio + timedelta(minutes=nodo.g+andarDespues),         # datetime de llegada al destino
         "avisos": list(avisos) if avisos else []
     }
