@@ -8,7 +8,7 @@
                 "latitud": 25.753889,
                 "longitud": -100.365278
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "San Bernabé": {
             "nombre": "San Bernabé",
@@ -18,7 +18,7 @@
                 "latitud": 25.748333,
                 "longitud": -100.361667
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Unidad Modelo": {
             "nombre": "Unidad Modelo",
@@ -28,7 +28,7 @@
                 "latitud": 25.741944,
                 "longitud": -100.355000
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Aztlán": {
             "nombre": "Aztlán",
@@ -38,7 +38,7 @@
                 "latitud": 25.732222,
                 "longitud": -100.347500
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Penitenciaria": {
             "nombre": "Penitenciaria",
@@ -48,7 +48,7 @@
                 "latitud": 25.723333,
                 "longitud": -100.342500
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Alfonso Reyes": {
             "nombre": "Alfonso Reyes",
@@ -58,7 +58,7 @@
                 "latitud": 25.716111,
                 "longitud": -100.342500
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Mitras": {
             "nombre": "Mitras",
@@ -68,7 +68,7 @@
                 "latitud": 25.705556,
                 "longitud": -100.342500
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Simon Bolívar": {
             "nombre": "Simón Bolívar",
@@ -78,7 +78,7 @@
                 "latitud": 25.699167,
                 "longitud": -100.343333
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Hospital": {
             "nombre": "Hospital",
@@ -88,7 +88,7 @@
                 "latitud": 25.691944,
                 "longitud": -100.344167
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Edison": {
             "nombre": "Edison",
@@ -98,7 +98,7 @@
                 "latitud": 25.686944,
                 "longitud": -100.333611
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Central": {
             "nombre": "Central",
@@ -108,7 +108,7 @@
                 "latitud": 25.686944,
                 "longitud": -100.324444
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Cuauhtémoc": {
             "nombre": "Cuauhtémoc",
@@ -118,7 +118,7 @@
                 "latitud": 25.686111,
                 "longitud": -100.316944
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Del Golfo": {
             "nombre": "Del Golfo",
@@ -128,7 +128,7 @@
                 "latitud": 25.685000,
                 "longitud": -100.306667
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Felix U. Gómez": {
             "nombre": "Felix U. Gómez",
@@ -138,7 +138,7 @@
                 "latitud": 25.683889,
                 "longitud": -100.296667
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Parque Fundidora": {
             "nombre": "Parque Fundidora",
@@ -148,7 +148,7 @@
                 "latitud": 25.683611,
                 "longitud": -100.288056
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Y Griega": {
             "nombre": "Y Griega",
@@ -158,7 +158,7 @@
                 "latitud": 25.683056,
                 "longitud": -100.279444
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Eloy Cavazos": {
             "nombre": "Eloy Cavazos",
@@ -168,7 +168,7 @@
                 "latitud": 25.680000,
                 "longitud": -100.264167
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Lerdo de Tejeda": {
             "nombre": "Lerdo de Tejeda",
@@ -178,7 +178,7 @@
                 "latitud": 25.679722,
                 "longitud": -100.252778
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Exposición": {
             "nombre": "Exposición",
@@ -188,7 +188,7 @@
                 "latitud": 25.679444,
                 "longitud": -100.245556
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Sendero": {
             "nombre": "Sendero",
@@ -268,7 +268,7 @@
                 "latitud": 25.696944,
                 "longitud": -100.316667
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Cuauhtémoc2": {
             "nombre": "Cuauhtémoc",
@@ -278,7 +278,7 @@
                 "latitud": 25.686111,
                 "longitud": -100.316944
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Alameda": {
             "nombre": "Alameda",
@@ -288,7 +288,7 @@
                 "latitud": 25.676944,
                 "longitud": -100.318333
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Fundadores": {
             "nombre": "Fundadores",
@@ -298,7 +298,7 @@
                 "latitud": 25.672778,
                 "longitud": -100.319722
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Padre Mier": {
             "nombre": "Padre Mier",
@@ -308,7 +308,7 @@
                 "latitud": 25.668889,
                 "longitud": -100.315556
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "General I. Zaragoza": {
             "nombre": "General I. Zaragoza",
@@ -318,7 +318,7 @@
                 "latitud": 25.667778,
                 "longitud": -100.310278
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "General I. Zaragoza3": {
             "nombre": "General I. Zaragoza",
@@ -328,7 +328,7 @@
                 "latitud": 25.667778,
                 "longitud": -100.310278
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Santa Lucía": {
             "nombre": "Santa Lucía",
@@ -338,7 +338,7 @@
                 "latitud": 25.674444,
                 "longitud": -100.305000
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Colonia Obrera": {
             "nombre": "Colonia Obrera",
@@ -348,7 +348,7 @@
                 "latitud": 25.679444,
                 "longitud": -100.301389
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Felix U. Gómez3": {
             "nombre": "Felix U. Gómez",
@@ -358,7 +358,7 @@
                 "latitud": 25.684722,
                 "longitud": -100.298333
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Metalúrgicos": {
             "nombre": "Metalúrgicos",
@@ -368,7 +368,7 @@
                 "latitud": 25.689167,
                 "longitud": -100.295556
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Colonia Moderna": {
             "nombre": "Colonia Moderna",
@@ -378,7 +378,7 @@
                 "latitud": 25.693611,
                 "longitud": -100.292222
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Ruiz Cortines": {
             "nombre": "Ruiz Cortines",
@@ -388,7 +388,7 @@
                 "latitud": 25.695278,
                 "longitud": -100.291944
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Los Ángeles": {
             "nombre": "Los Ángeles",
@@ -398,7 +398,7 @@
                 "latitud": 25.708056,
                 "longitud": -100.281667
             },
-            "accesibilidad": true
+            "accesibilidad": false
         },
         "Hospital Metropolitano": {
             "nombre": "Hospital Metropolitano",
@@ -408,7 +408,7 @@
                 "latitud": 25.713889,
                 "longitud": -100.273611
             },
-            "accesibilidad": true
+            "accesibilidad": false
         }
 
 
