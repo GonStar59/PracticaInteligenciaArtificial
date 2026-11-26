@@ -16,7 +16,7 @@ class Estacion:
 
 
     def __str__(self):
-        return f"{self.nombre} (L{self.linea})"
+        return f"(L{self.linea}) {self.nombre} "
 
     # El coste sera el coste estimado que se tiene hasta el final 
     def nuevoCoste(self, coste):

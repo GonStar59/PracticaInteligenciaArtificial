@@ -4,36 +4,40 @@ import networkx as nx
 from Constantes import INFO_JSON,ESTACIONES,GRAFO,VELOCIDAD_MAXIMA, setVelMax ,setTSalida,ACCESIBLE
 import json
 
+
+def setConstantes():
 #Obtener toda la infomacion de el json
 
-ruta = INFO_JSON
-with open(ruta,"r",encoding='utf-8') as datos:
-    informacion = json.load(datos)
 
-for estaciones in informacion["estaciones"].values():
-    nuevaEstacion =  Estacion(estaciones["nombre"],estaciones["linea"],estaciones["id"],estaciones["coordenadas"]["latitud"],estaciones["coordenadas"]["longitud"],estaciones["accesibilidad"])
-    lista=ESTACIONES.get(nuevaEstacion.id)
-    if lista == None:
-        nuevalista={}
-        nuevalista[nuevaEstacion.linea]=nuevaEstacion
-        ESTACIONES[nuevaEstacion.id]=nuevalista
-    else:
-        lista[nuevaEstacion.linea]=nuevaEstacion
+    ruta = INFO_JSON
+    with open(ruta,"r",encoding='utf-8') as datos:
+        informacion = json.load(datos)
 
-
-for conexiones in informacion["Conexiones"].values():
-    salida=ESTACIONES[conexiones["salida"]][conexiones["salidaLinea"]]
-    llegada=ESTACIONES[conexiones["destino"]][conexiones["destinoLinea"]]
-    GRAFO.add_edge(salida,llegada, weight=conexiones["peso"], tiempoHastaAqui=conexiones["TiempoHastaAqui"] )
+    for estaciones in informacion["estaciones"].values():
+        nuevaEstacion =  Estacion(estaciones["nombre"],estaciones["linea"],estaciones["id"],estaciones["coordenadas"]["latitud"],estaciones["coordenadas"]["longitud"],estaciones["accesibilidad"])
+        lista=ESTACIONES.get(nuevaEstacion.id)
+        if lista == None:
+            nuevalista={}
+            nuevalista[nuevaEstacion.linea]=nuevaEstacion
+            ESTACIONES[nuevaEstacion.id]=nuevalista
+        else:
+            lista[nuevaEstacion.linea]=nuevaEstacion
 
 
-setVelMax(informacion["tren"]["velocidadMax"])
+    for conexiones in informacion["Conexiones"].values():
+        salida=ESTACIONES[conexiones["salida"]][conexiones["salidaLinea"]]
+        llegada=ESTACIONES[conexiones["destino"]][conexiones["destinoLinea"]]
+        GRAFO.add_edge(salida,llegada, weight=conexiones["peso"], tiempoHastaAqui=conexiones["TiempoHastaAqui"] )
 
+
+    setVelMax(informacion["tren"]["velocidadMax"])
+
+    
 pos = {node: (node.longitud, node.latitud) for node in GRAFO.nodes()}
 
-plt.figure(figsize=(10, 6))
-nx.draw(GRAFO, pos=pos,with_labels=True)
-plt.show()
+#plt.figure(figsize=(10, 6))
+#nx.draw(GRAFO, pos=pos,with_labels=True)
+#plt.show()
 
 #nx.spring_layout(GRAFO, weight='weight')
 #nx.draw(GRAFO,with_labels=True,)  

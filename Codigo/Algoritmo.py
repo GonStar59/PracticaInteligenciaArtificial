@@ -63,7 +63,7 @@ def A_estrella(inicio,meta,conseguirG):
             if math.isinf(coste): 
                 continue
             
-            value = listaAbierta.getitem(nuevo, default=None)
+            value = listaAbierta.get(nuevo, default=None)
             if value is None or coste < value: #Si el nodo es nuevo o tiene menos coste actualizamos el valor de la g y el coste en la lista, etc
                 listaAbierta[nuevo]=coste
                 nuevo.setG(nuevoG-nuevo.costeFalso) #Restamos el coste falso, es decir, las penalizaciones acumuladas para obtener el tiempo real y lo guardamos en la g

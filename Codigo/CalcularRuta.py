@@ -17,6 +17,8 @@ def calcular_ruta(origen_id , destino_id, opciones):
     penalizarTransbordos = opciones["evitar_trasbordos"]
     tiempo_andandoInicio = 0
     tiempo_andandoFinal = 0
+
+    
     if accesible:
         #Comprobaciones necesarias si estamos aqui
         #En el caso en el que el inicio, la meta o ambas no sean accesibles, vamos a tener que dar una ruta alternativa usando otros medios de transporte
