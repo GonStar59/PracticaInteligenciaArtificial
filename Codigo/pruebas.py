@@ -9,7 +9,7 @@ setConstantes()
 
 final = calcular_ruta(1,20,
 {
-    "accesibilidad_cliente": False,
+    "accesibilidad_cliente": True,
     "hora_salida": 7*60,
     "dia_salida": date.min,
     "evitar_trasbordos": False,

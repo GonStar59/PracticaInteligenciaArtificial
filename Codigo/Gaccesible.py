@@ -8,7 +8,8 @@ def gAccesible(actual,nuevo):
     #Ya que debido ha ir en silla habra cosas que sean mas tediosas como los salva escaleras y demas
     # Por lo que le volveremos a sumar el tiempo de transbordo ya que en la generel se le suma una vez
     coef=1  #coef base  
-
+    if(actual == nuevo):
+        return 0
     #por si en algun momento queremos modificar el coeficiente hay un cambio en es sistema o algo
     if(actual.id == nuevo.id and actual != nuevo and (actual.accesible and nuevo.accesible) ): #Comprobamos si es transbordo y en cuyo caso añadimos el nuevo coste por ir en silla de ruedas
         coef = 3
