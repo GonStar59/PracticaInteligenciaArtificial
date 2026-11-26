@@ -8,10 +8,14 @@ from datetime import datetime, time ,date
 from zoneinfo import ZoneInfo
 import folium
 from streamlit_folium import st_folium
+from CalcularRuta import calcular_ruta
 
 #Informacion de pestaña
 st.set_page_config(page_title="Metro Monterrey", page_icon=":subway:", layout="wide")
-Datos.obtenerRuta();
+#Streamlit vuelve a ejecutar el script en cada interaccion pero Constantes se mantiene en memoria,
+# asi que solo cargamos los datos la primera vez (si no, ESTACIONES y GRAFO acaban con objetos distintos)
+if not Constantes.ESTACIONES:
+    Datos.obtenerRuta()
 st.title("Metro Monterrey")
 st.write("Bienvenido a la aplicación de rutas del Metro de Monterrey. " \
 "Esta aplicación te permite encontrar la ruta más rápida entre dos estaciones del metro," \
@@ -87,7 +91,7 @@ else:
 
 with st.sidebar:  
     hora_salida = st.time_input(etiqHora, key="hora_salida", value=None, step=60)
-    st.date_input(etiqDia,key="dia_salida", value=date.today(),format="DD/MM/YYYY")
+    st.date_input(etiqDia,key="dia_salida", value=datetime.now(ZoneInfo("America/Monterrey")).date(),format="DD/MM/YYYY")
     st.toggle("Adaptada a movilidad reducida", value=False, key="accesibilidad_cliente")
     st.toggle("Evitar trasbordos", value=False, key="evitar_trasbordos")
 
@@ -104,6 +108,11 @@ opciones_de_viaje = {
     "evitar_trasbordos": st.session_state.evitar_trasbordos,
     "llegar_antes": st.session_state.llegar_antes
 }
+
+#Calculo de la ruta cuando hay origen y destino
+ruta = None
+if st.session_state.origen is not None and st.session_state.destino is not None:
+    ruta = calcular_ruta(st.session_state.origen, st.session_state.destino, opciones_de_viaje)
 
 #Creacion del mapa
 def crear_mapa(id_origen, id_destino, ruta):
@@ -148,7 +157,8 @@ def crear_mapa(id_origen, id_destino, ruta):
 
 c1, c2 = st.columns([3,2])
 with c1:
-    salida_mapa=st_folium(crear_mapa(st.session_state.origen, st.session_state.destino, None), width=700, height=600, returned_objects=[])
+    salida_mapa=st_folium(crear_mapa(st.session_state.origen, st.session_state.destino, ruta), width=700, height=600, returned_objects=[])
 with c2:
     st.subheader("Ruta a tomar")
     st.info("Selecciona una estación de origen y una estación de destino para calcular su ruta.")
+    st.write(ruta)  #Provisional: muestra el resultado en bruto hasta que se haga la interfaz de la ruta

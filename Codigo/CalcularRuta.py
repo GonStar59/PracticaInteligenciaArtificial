@@ -6,6 +6,34 @@ from Ggeneral import conseguirG
 from Gtransbordos import gTransbordosPenalizados
 import math
 
+def formato_desde_nodo(nodo, avisos=None):
+    if nodo is None:
+        return None
+
+    # Reconstruimos el camino desde la meta hasta el origen siguiendo los anteriores
+    estaciones = []
+    cursor = nodo
+    while cursor is not None:
+        estaciones.insert(0, cursor)
+        cursor = cursor.anterior
+
+    camino = []
+    for estacion in estaciones:
+        camino.append({"id": estacion.id, "linea": estacion.linea})
+
+    # Un transbordo es pasar a la misma estacion (mismo id) en otra linea
+    transbordos = 0
+    for i in range(len(estaciones) - 1):
+        if estaciones[i].id == estaciones[i+1].id and estaciones[i].linea != estaciones[i+1].linea:
+            transbordos += 1
+
+    return {
+        "camino": camino,
+        "coste": float(nodo.g),  # tiempo real en minutos
+        "transbordos": transbordos,
+        "avisos": list(avisos) if avisos else []
+    }
+
 def calcular_ruta(origen_id , destino_id, opciones):
 
     #Obtener una estacion de salida
@@ -18,7 +46,7 @@ def calcular_ruta(origen_id , destino_id, opciones):
     penalizarTransbordos = opciones["evitar_trasbordos"]
     tiempo_andandoInicio = 0
     tiempo_andandoFinal = 0
-
+    avisos = []
     
     if accesible:
         #Comprobaciones necesarias si estamos aqui
@@ -27,11 +55,11 @@ def calcular_ruta(origen_id , destino_id, opciones):
         if not origen.accesible:
             # Buscamos la estación más cercana en metros a la estación inicial
             nuevoInicio, tiempo_andandoInicio = estacionMasCercana(origen)
-            print(f"La estación {origen.nombre} no es accesible, desplacese hasta la estación {nuevoInicio.nombre} con un transporte alternativo para comenzar su viaje")
+            avisos.append(f"La estación {origen.nombre} no es accesible, desplacese hasta la estación {nuevoInicio.nombre} con un transporte alternativo para comenzar su viaje")
             origen = nuevoInicio
         if not destino.accesible:
             nuevaMeta, tiempo_andandoFinal = estacionMasCercana(destino)
-            print(f"La estación {destino.nombre} no es accesible, desplacese desde la estación {nuevaMeta.nombre} con un transporte alternativo para finalizar su viaje")
+            avisos.append(f"La estación {destino.nombre} no es accesible, desplacese desde la estación {nuevaMeta.nombre} con un transporte alternativo para finalizar su viaje")
             destino = nuevaMeta
 
 
@@ -51,11 +79,15 @@ def calcular_ruta(origen_id , destino_id, opciones):
         # Primera estimación con getH, retrocedo iterativamente despues
         tiempo_antes = math.floor(origen.getH(destino))
         nodo = calcularA_estrella(origen, destino, opciones["dia_salida"], opciones["hora_salida"] - tiempo_antes, gDar)
+        if nodo is None:
+            return None
 
         tiempo_llegada = nodo.g
         while (tiempo_llegada > tiempo_antes):
             tiempo_antes = tiempo_llegada
             nodo = calcularA_estrella(origen, destino, opciones["dia_salida"], opciones["hora_salida"] - tiempo_antes, gDar)
+            if nodo is None:
+                return None
             tiempo_llegada = nodo.g
 
         nodoFinal = nodo
@@ -66,7 +98,7 @@ def calcular_ruta(origen_id , destino_id, opciones):
 
 
     #Devolver lo necesario para dibujarlo
-    return nodoFinal
+    return formato_desde_nodo(nodoFinal, avisos)
 
 
 
