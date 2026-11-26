@@ -7,11 +7,11 @@ from CalcularRuta import calcular_ruta
 
 setConstantes()
 
-final = calcular_ruta(1,20,
+final = calcular_ruta(20,38,
 {
     "accesibilidad_cliente": True,
-    "hora_salida": 7*60,
-    "dia_salida": date.min,
+    "hora_salida": 22*60+31,
+    "dia_salida": date.min+timedelta(days=364),
     "evitar_trasbordos": False,
     "llegar_antes": False
 })
@@ -22,10 +22,20 @@ while(cursor != None):
      camino.insert(0,cursor)
      cursor = cursor.anterior
 
-print("salida a las: ",datetime.combine(Constantes.DIA_SALIDA,time.min)+timedelta(minutes=Constantes.TIEMPO_DE_SALIDA) )
+salida_real = camino[1].g-Constantes.GRAFO[camino[0]][camino[1]]["weight"]
+print("salida a las: ",datetime.combine(Constantes.DIA_SALIDA,time.min)+timedelta(minutes=Constantes.TIEMPO_DE_SALIDA+salida_real) )
+anterior = camino[0]
 for estaciones in camino:
-    
-     print(estaciones, estaciones.g)
+
+
+     if(estaciones == camino[0]):
+          print(estaciones, estaciones.g)
+     else:     
+          print(estaciones, estaciones.g-salida_real)
+
+
+
+     anterior = estaciones
 print("llegada a las: ",datetime.combine(Constantes.DIA_SALIDA,time.min)+timedelta(minutes=Constantes.TIEMPO_DE_SALIDA+final.g) )
 
 print(math.inf)
