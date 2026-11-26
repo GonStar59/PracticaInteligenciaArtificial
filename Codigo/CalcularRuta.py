@@ -65,10 +65,12 @@ def calcular_ruta(origen_id , destino_id, opciones):
         if not origen.accesible:
             # Buscamos la estación más cercana en metros a la estación inicial
             nuevoInicio, tiempo_andandoInicio = estacionMasCercana(origen)
+            tiempo_andandoInicio = math.ceil(tiempo_andandoInicio)
             avisos.append(f"La estación {origen.nombre} no es accesible, desplacese hasta la estación {nuevoInicio.nombre} con un transporte alternativo para comenzar su viaje")
             origen = nuevoInicio
         if not destino.accesible:
             nuevaMeta, tiempo_andandoFinal = estacionMasCercana(destino)
+            tiempo_andandoFinal = math.ceil(tiempo_andandoFinal)
             avisos.append(f"La estación {destino.nombre} no es accesible, desplacese desde la estación {nuevaMeta.nombre} con un transporte alternativo para finalizar su viaje")
             destino = nuevaMeta
 

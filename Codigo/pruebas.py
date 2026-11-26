@@ -7,10 +7,10 @@ from CalcularRuta import calcular_ruta
 
 setConstantes()
 
-final = calcular_ruta(20,38,
+final = calcular_ruta(1,38,
 {
-    "accesibilidad_cliente": True,
-    "hora_salida": 22*60+31,
+    "accesibilidad_cliente": False,
+    "hora_salida": 22*60+30,
     "dia_salida": date.min+timedelta(days=364),
     "evitar_trasbordos": False,
     "llegar_antes": False
