@@ -47,7 +47,7 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
             horaSalida = inicio+timedelta(minutes=minsalida)   
             tramoActualDict["horaSalida"] = horaSalida
             tiempoTramo = tramoActual[-1].g-minsalida
-            tramoActualDict["tiempoTramo"] = tiempoTramo
+            tramoActualDict["tiempo"] = tiempoTramo
 
         
         estaciones.insert(0, cursor)
