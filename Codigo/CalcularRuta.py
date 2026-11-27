@@ -6,6 +6,7 @@ from Ggeneral import conseguirG
 from Gtransbordos import gTransbordosPenalizados
 import math
 from datetime import datetime, time, timedelta
+from formato_desde_nodo import formato_desde_nodo as fdn
 
 def formato_desde_nodo(nodo, avisos=None):
     if nodo is None:
@@ -110,7 +111,7 @@ def calcular_ruta(origen_id , destino_id, opciones):
 
 
     #Devolver lo necesario para dibujarlo
-    return formato_desde_nodo(nodoFinal, avisos)
+    return fdn(nodoFinal,tiempo_andandoInicio,tiempo_andandoFinal, avisos)
 
 
 
