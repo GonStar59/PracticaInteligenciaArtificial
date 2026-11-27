@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 import folium
 from streamlit_folium import st_folium
 from CalcularRuta import calcular_ruta
+from MostarRutaMaps import mostar
 
 #Informacion de pestaña
 st.set_page_config(page_title="Metro Monterrey", page_icon=":subway:", layout="wide")
@@ -160,5 +161,6 @@ with c1:
     salida_mapa=st_folium(crear_mapa(st.session_state.origen, st.session_state.destino, ruta), width=700, height=600, returned_objects=[])
 with c2:
     st.subheader("Ruta a tomar")
-    st.info("Selecciona una estación de origen y una estación de destino para calcular su ruta.")
-    st.write(ruta)  #Provisional: muestra el resultado en bruto hasta que se haga la interfaz de la ruta
+    if(ruta == None):
+        st.info("Selecciona una estación de origen y una estación de destino para calcular su ruta.")
+    mostar(ruta,colores_lineas)
