@@ -42,6 +42,19 @@ def nodo_estacion(id_estacion):
     # la primera que nos sale pues todas tienen el mismo nombre.
    return next(iter(Constantes.ESTACIONES[id_estacion].values()))
 
+def estacion_mas_cercana(latitud, longitud):
+    id_sol = None
+    dif=float('inf')
+    for id_estacion in Constantes.ESTACIONES:
+        estacion=nodo_estacion(id_estacion)
+        difaux=(estacion.latitud - latitud)**2 +(estacion.longitud - longitud)**2
+        if difaux<dif:
+            id_sol=id_estacion
+            dif=difaux
+    if dif>0.004**2:
+        return None
+    return id_sol
+
 def nombre_estacion(id_estacion):
     #Como al poner el id nos da todos los elementos estacion como lineas de metro haya en esa estacion cogemos 
     # la primera que nos sale pues todas tienen el mismo nombre.
@@ -65,12 +78,27 @@ def limpiar_seleccion():
     st.session_state.origen = None
     st.session_state.destino = None
 
+def aplicar_clic(id_estacion):
+    if st.session_state.origen is None:
+        st.session_state.origen= id_estacion
+    elif st.session_state.destino is None and st.session_state.origen != id_estacion:
+        st.session_state.destino=id_estacion
+    else:
+        st.session_state.origen=id_estacion
+        st.session_state.destino=None
+
+
 #colores de lineas de metro
 colores_lineas = {
     1: "#FFFF00",  # Amarillo
     2: "#00FF00",  # Verde
     3: "#FF0000",  # Rojo  
 }
+
+if st.session_state.pendiente is not None:
+    aplicar_clic(st.session_state.pendiente)
+    st.session_state.pendiente=None
+    
 
 with st.sidebar:
     st.title("Selecciona tu ruta" )
@@ -98,7 +126,8 @@ with st.sidebar:
 
 #si no se ha puesto hora se pone la actual de Monterrey
 if hora_salida is None:
-    minutos_salida = datetime.now(zoneinfo.ZoneInfo("America/Monterrey")).hour*60+datetime.now(zoneinfo.ZoneInfo("America/Monterrey")).minute
+    hora = datetime.now(zoneinfo.ZoneInfo("America/Monterrey"))
+    minutos_salida = hora.hour*60+hora.minute
 else: 
     minutos_salida=hora_salida.hour*60+hora_salida.minute
     
@@ -158,9 +187,19 @@ def crear_mapa(id_origen, id_destino, ruta):
 
 c1, c2 = st.columns([3,2])
 with c1:
-    salida_mapa=st_folium(crear_mapa(st.session_state.origen, st.session_state.destino, ruta), width=700, height=600, returned_objects=[])
+    salida_mapa=st_folium(crear_mapa(st.session_state.origen, st.session_state.destino, ruta), width=700, height=600, returned_objects=["last_object_clicked"], key="mapa")
+if salida_mapa is not None:
+    clic=salida_mapa.get("last_object_clicked")
+    if clic is not None and clic != st.session_state.ultimo_click:
+        st.session_state.ultimo_click=clic
+        id_estacion=estacion_mas_cercana(clic["lat"] , clic["lng"])
+        if id_estacion is not None:
+            st.session_state.pendiente=id_estacion
+            st.rerun()
+
 with c2:
     st.subheader("Ruta a tomar")
     if(ruta == None):
         st.info("Selecciona una estación de origen y una estación de destino para calcular su ruta.")
-    mostar(ruta,colores_lineas)
+    else:
+        mostar(ruta,colores_lineas)
