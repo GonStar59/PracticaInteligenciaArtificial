@@ -6,6 +6,8 @@ import networkx as nx
 
 #Por ahora lo rellenamos y si se queda relleno pues tal cual
 INFO_JSON = "Informacion/info.json"
+#si quieresi el primero cambiar el svg a png
+ICON ="Informacion/Metrorrey_logo_2007_relanzado_oficialmente.svg"
 
 ESTACIONES = {}
 

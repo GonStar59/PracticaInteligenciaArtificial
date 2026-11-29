@@ -12,7 +12,7 @@ from CalcularRuta import calcular_ruta
 from MostarRutaMaps import mostar
 
 #Informacion de pestaña
-st.set_page_config(page_title="Metro Monterrey", page_icon=":material/subway:", layout="wide")
+st.set_page_config(page_title="Metro Monterrey", page_icon=Constantes.ICON, layout="wide")
 
 #Streamlit vuelve a ejecutar el script en cada interaccion pero Constantes se mantiene en memoria,
 # asi que solo cargamos los datos la primera vez (si no, ESTACIONES y GRAFO acaban con objetos distintos)
@@ -107,6 +107,8 @@ with st.sidebar:
     b.button("Limpiar", on_click=limpiar_seleccion)
     st.subheader("Opciones de viaje")
     LlegarantesActivado = st.toggle("Llegar antes de: ",key="llegar_antes",value=False)
+
+    
 
 if LlegarantesActivado:
     etiqHora = "Hora de llegada"
@@ -304,3 +306,8 @@ with c2:
         st.info("Selecciona una estación de origen y una estación de destino para calcular su ruta.")
     else:
         mostar(ruta,colores_lineas)
+
+with st.sidebar:
+    st.divider()
+    st.markdown("Web icon by: ")
+    st.markdown('<a href="https://commons.wikimedia.org/wiki/File:Metrorrey_logo_2007_relanzado_oficialmente.png">Andrés DM27</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons',unsafe_allow_html=True)
