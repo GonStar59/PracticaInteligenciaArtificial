@@ -194,30 +194,31 @@ def mostar_mapa(id_origen, id_destino, ruta):
         
     if ruta is not None:
         camino = ruta["camino"]
-        for salida,llegada in zip(camino[0:-1],camino[1:]):
-            if salida.id == llegada.id:
-                continue  #Es un trasbordo, no se dibuja
-            folium.PolyLine(
-                locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
-                color="black",
-                weight=10,
-                opacity=1,
-                tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
-            ).add_to(fg)
-            folium.PolyLine(
-                locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
-                color="gray",
-                weight=8,
-                opacity=1,
-                tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
-            ).add_to(fg)
-            folium.PolyLine(
-                locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
-                color=colores_lineas[salida.linea],
-                weight=7,
-                opacity=1,
-                tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
-            ).add_to(fg)
+        if(len(camino)>1):
+            for salida, llegada in zip(camino[0:-1],camino[1:]):
+                if salida.id == llegada.id:
+                    continue  #Es un trasbordo, no se dibuja
+                folium.PolyLine(
+                    locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
+                    color="black",
+                    weight=10,
+                    opacity=1,
+                    tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
+                ).add_to(fg)
+                folium.PolyLine(
+                    locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
+                    color="gray",
+                    weight=8,
+                    opacity=1,
+                    tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
+                ).add_to(fg)
+                folium.PolyLine(
+                    locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
+                    color=colores_lineas[salida.linea],
+                    weight=7,
+                    opacity=1,
+                    tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
+                ).add_to(fg)
 
     
     for id_estacion in Constantes.ESTACIONES.keys():
