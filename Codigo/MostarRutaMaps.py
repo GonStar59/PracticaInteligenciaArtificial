@@ -4,7 +4,30 @@ import streamlit as st
 def mostar(ruta,colores_lineas):# no va a funcionar igual pero funcionara
  #Codigo ostra ruta como google maps idea se pued ir mejorando pero es mucho lio por ahora lo dejo asi lo podeis ir cambiando
      if(ruta != None):
-            
+
+            with st.container(border=False,key="resumen"):
+                try:
+                    st.divider(gap="xxsmall") #el gap solo funciona en streamlit-nigthly todavia no esta saldra en la version 1.68 
+                except:
+                    st.divider()
+
+                st.markdown(f"#### {ruta['costeConCambios']} min",unsafe_allow_html=True,anchors=False)
+                st.markdown(f'{ruta["hora_salida"].strftime("%H:%M")}-{ruta["hora_llegada"].strftime("%H:%M")}')
+                st.markdown(f'{ruta["resumen"]}')
+
+                if ruta["avisos"] is not None:
+                    with st.container(key="avisos"):
+                        for aviso in ruta["avisos"]:
+                            st.warning(f"{aviso}",icon=":material/warning:",)
+                            
+
+
+                try:
+                    st.divider(gap="xxsmall") #el gap solo funciona en streamlit-nigthly todavia no esta saldra en la version 1.68 
+                except:
+                    st.divider()
+                
+
             listaInfo = ruta["listaInfo"]
             i = 0
             for camino in listaInfo:
@@ -52,9 +75,15 @@ def mostar(ruta,colores_lineas):# no va a funcionar igual pero funcionara
                                 .st-key-tramo_{i} [data-testid="stColumn"]:nth-child(1) * {{
                                     overflow: visible !important;
                                 }}
+                                .st-key-tramo_{i} [data-testid="stHorizontalBlock"] {{
+                                    flex-wrap: nowrap !important;
+                                }}
                                 .st-key-tramo_{i} [data-testid="stColumn"]:nth-child(1) {{
                                     background-color: {color};
                                     border-radius: 4px;
+                                    flex: 0 0 10px !important;
+                                    min-width: 10px !important;
+                                    max-width: 10px !important;
                                 }}
                                 .st-key-tramo_{i} [data-testid="stColumn"]:nth-child(1) p {{
                                     display: flex;
@@ -63,9 +92,10 @@ def mostar(ruta,colores_lineas):# no va a funcionar igual pero funcionara
                                 }}
                                 .st-key-tramo_{i} [data-testid="stColumn"]:nth-child(1) p > span {{
                                     border-radius: 65% !important;
-                                    width: 24px !important;
-                                    min-width: 24px !important;
-                                    height: 24px !important;
+                                    width: 20px !important;
+                                    min-width: 20px !important;
+                                    max-width: 20px !important;
+                                    height: 20px !important;
                                     flex-shrink: 0 !important;
                                     padding: 0 !important;
                                     display: inline-flex !important;
@@ -73,7 +103,7 @@ def mostar(ruta,colores_lineas):# no va a funcionar igual pero funcionara
                                     justify-content: center;
                                 }}
                                 .st-key-tramo_{i} [data-testid="stColumn"]:nth-child(1) p span {{
-                                    font-size: 20px !important;
+                                    font-size: 16px !important;
                                 }}
                             </style>
                             """, unsafe_allow_html=True

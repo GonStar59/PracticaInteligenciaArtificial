@@ -1,6 +1,7 @@
 import Constantes
 from datetime import datetime, time, timedelta
 
+
 def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
     if nodo is None:
         return None
@@ -11,6 +12,7 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
         2 : ("Sendero "," Zaragoza"),
         3 : ("Zaragoza "," Hospital Metropilitano")
     }
+    resumen = ""
     transbordos = 0
     listaInfo = []
     camino = []
@@ -32,13 +34,18 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
 
         if cursor.anterior is None or (cursor.id == cursor.anterior.id) :
             #es un trasborod lo que viene ahora o se acabo
+
+            color = Constantes.colores_lineas[cursor.linea] 
+            resumen = f':material/subway: :small[:color[L{cursor.linea}]{{foreground="black" background="{color}"}}]'   + resumen
             if cursor.anterior is not None:
+                resumen = " :material/arrow_forward_ios:" + resumen
                 #insertar la info del tranbordo
                 transbordos += 1
                 transbordoDict = {}
                 transbordoDict["tiempo"] = cursor.g - cursor.anterior.g
                 transbordoDict["tipo"] = "transbordo"
                 listaInfo.insert(0,transbordoDict)
+                resumen = ' :material/arrow_forward_ios: :material/subway_walk: '+ resumen
                 #nuevalista para sigientes ejecuciones
                 listaInfo.insert(0,{"lista":[]})
             
@@ -75,8 +82,9 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
                     aux= primeraP
                     primeraP = ultimaP
                     ultimaP = aux
-                
 
+               
+            
             tramoActualDict["ruta"] = primeraP +"-"+ultimaP
             horaSalida = inicio+timedelta(minutes=minsalida)   
             tramoActualDict["horaSalida"] = horaSalida
@@ -92,12 +100,14 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
         transbordoDict["tiempo"] = andarAntes
         transbordoDict["horaSalida"] = listaInfo[0]["horaSalida"]-timedelta(minutes=andarAntes)
         transbordoDict["tipo"] = "andar"
+        resumen = ':material/directions_walk: :material/arrow_forward_ios: '+ resumen
         listaInfo.insert(0,transbordoDict)
     
     if(andarDespues != 0 ):
         transbordoDict = {}
         transbordoDict["tiempo"] = andarDespues
         transbordoDict["tipo"] = "andar"
+        resumen = resumen +' :material/arrow_forward_ios: :material/directions_walk:'
         listaInfo.append(transbordoDict)
      
     return {
@@ -108,5 +118,6 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
         "listaInfo": listaInfo,
         "hora_salida": listaInfo[0]["horaSalida"],  # datetime de salida del origen
         "hora_llegada": inicio + timedelta(minutes=nodo.g+andarDespues),         # datetime de llegada al destino
-        "avisos": list(avisos) if avisos else []
+        "avisos": list(avisos) if avisos else [],
+        "resumen": resumen
     }
