@@ -8,42 +8,6 @@ import math
 from datetime import datetime, time, timedelta
 from formato_desde_nodo import formato_desde_nodo as fdn
 
-def formato_desde_nodo(nodo, avisos=None):
-    if nodo is None:
-        return None
-
-    # Reconstruimos el camino desde la meta hasta el origen siguiendo los anteriores
-    estaciones = []
-    cursor = nodo
-    while cursor is not None:
-        estaciones.insert(0, cursor)
-        cursor = cursor.anterior
-
-    camino = []
-    for estacion in estaciones:
-        camino.append({"id": estacion.id, "linea": estacion.linea})
-
-    # Un transbordo es pasar a la misma estacion (mismo id) en otra linea
-    transbordos = 0
-    for i in range(len(estaciones) - 1):
-        if estaciones[i].id == estaciones[i+1].id and estaciones[i].linea != estaciones[i+1].linea:
-            transbordos += 1
-
-    # Hora a la que se sale realmente del origen: TIEMPO_DE_SALIDA mas lo que se espera al primer tren
-    # (el g del segundo nodo menos lo que se tarda en recorrer el primer tramo)
-    espera_inicial = 0
-    if len(estaciones) > 1:
-        espera_inicial = estaciones[1].g - Constantes.GRAFO[estaciones[0]][estaciones[1]]["weight"]
-    inicio = datetime.combine(Constantes.DIA_SALIDA, time.min) + timedelta(minutes=Constantes.TIEMPO_DE_SALIDA)
-
-    return {
-        "camino": camino,
-        "coste": float(nodo.g),  # tiempo real en minutos
-        "transbordos": transbordos,
-        "hora_salida": inicio + timedelta(minutes=espera_inicial),  # datetime de salida del origen
-        "hora_llegada": inicio + timedelta(minutes=nodo.g),         # datetime de llegada al destino
-        "avisos": list(avisos) if avisos else []
-    }
 
 def calcular_ruta(origen_id , destino_id, opciones):
 

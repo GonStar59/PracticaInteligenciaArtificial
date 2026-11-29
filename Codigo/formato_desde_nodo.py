@@ -92,7 +92,7 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
             tramoActualDict["tiempo"] = tiempoTramo
 
         
-        camino.insert(0, {"id": cursor.id, "linea": cursor.linea})
+        camino.insert(0, cursor)
         cursor = cursor.anterior
 
     if(andarAntes != 0 ):

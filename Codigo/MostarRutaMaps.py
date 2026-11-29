@@ -10,8 +10,20 @@ def mostar(ruta,colores_lineas):# no va a funcionar igual pero funcionara
                     st.divider(gap="xxsmall") #el gap solo funciona en streamlit-nigthly todavia no esta saldra en la version 1.68 
                 except:
                     st.divider()
+                tiempo = ""
+                tiempoh = ruta['costeConCambios']//60
+                minutosRes = ruta['costeConCambios']%60
+                if tiempoh != 0:
+                    tiempo  = tiempo  +str(tiempoh)+" h"
+                    if minutosRes != 0:
+                        tiempo = tiempo +" y "
 
-                st.markdown(f"#### {ruta['costeConCambios']} min",unsafe_allow_html=True,anchors=False)
+                if minutosRes != 0:
+                    tiempo = tiempo +str(minutosRes)+" min"
+
+                
+
+                st.markdown(f"#### {tiempo} ",unsafe_allow_html=True,anchors=False)
                 st.markdown(f'{ruta["hora_salida"].strftime("%H:%M")}-{ruta["hora_llegada"].strftime("%H:%M")}')
                 st.markdown(f'{ruta["resumen"]}')
 
@@ -65,7 +77,7 @@ def mostar(ruta,colores_lineas):# no va a funcionar igual pero funcionara
                                 st.markdown(f":gray[__{horaLlegada}__]", width="content")
     
                         with barra:
-                            st.markdown(":color[:material/subway:]{foreground='black' background='white'}")
+                            st.markdown(":color[:material/subway:]{foreground='black' background='white'}&nbsp;&nbsp;")
     
                         
         

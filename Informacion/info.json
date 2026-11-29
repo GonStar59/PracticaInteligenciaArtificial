@@ -415,10 +415,12 @@
     },
     
     "tren":{
-        "velocidadMax": 70,
+        "velocidadMax": 80,
         "velocidadMedia": 30,
         "unidades": "km/h",
-        "fuente": "https://es.wikipedia.org/wiki/Metrorrey"
+        "fuente": "https://es.wikipedia.org/wiki/Metrorrey",
+        "fuente2": "https://es.wikipedia.org/wiki/Línea_2_del_Metrorrey"
+        
     },
 
     "transbordos":{

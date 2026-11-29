@@ -12,7 +12,8 @@ from CalcularRuta import calcular_ruta
 from MostarRutaMaps import mostar
 
 #Informacion de pestaña
-st.set_page_config(page_title="Metro Monterrey", page_icon=":subway:", layout="wide")
+st.set_page_config(page_title="Metro Monterrey", page_icon=":material/subway:", layout="wide")
+
 #Streamlit vuelve a ejecutar el script en cada interaccion pero Constantes se mantiene en memoria,
 # asi que solo cargamos los datos la primera vez (si no, ESTACIONES y GRAFO acaban con objetos distintos)
 if not Constantes.ESTACIONES:
@@ -89,11 +90,7 @@ def aplicar_clic(id_estacion):
 
 
 #colores de lineas de metro
-colores_lineas = {
-    1: "#FFFF00",  # Amarillo
-    2: "#00FF00",  # Verde
-    3: "#FF0000",  # Rojo  
-}
+colores_lineas = Constantes.colores_lineas
 
 if st.session_state.pendiente is not None:
     aplicar_clic(st.session_state.pendiente)
@@ -144,35 +141,24 @@ ruta = None
 if st.session_state.origen is not None and st.session_state.destino is not None:
     ruta = calcular_ruta(st.session_state.origen, st.session_state.destino, opciones_de_viaje)
 
-#Creacion del mapa
-def crear_mapa(id_origen, id_destino, ruta):
+
+def crear_mapa_base():
     # Crear un mapa centrado en Monterrey
     mapa = folium.Map(location=[25.6866, -100.3161], zoom_start=12, tiles='Esri.WorldGrayCanvas')
 
-    for salida, llegada in Constantes.GRAFO.edges():
-        if salida.id == llegada.id:
-            continue  #Es un trasbordo, no se dibuja
-        folium.PolyLine(
-            locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
-            color=colores_lineas[salida.linea],
-            weight=6,
-            opacity=0.9,
-            tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
-        ).add_to(mapa)
+    folium.map.CustomPane("estaciones", z_index=450).add_to(mapa)
+    folium.map.CustomPane("marcadores", z_index=500).add_to(mapa)
+    
+    
     for id_estacion in Constantes.ESTACIONES.keys():
         estacion = nodo_estacion(id_estacion)
-        if id_estacion == id_origen:
-            color = 'green'
-            radius = 10
-        elif id_estacion == id_destino:
-            color = 'red'
-            radius = 10
-        else:
-            color = 'black'
-            radius = 5
         text = estacion.nombre
         if estacion.accesible:
             text += "♿"
+        
+        else:
+            color = 'black'
+            radius = 5
         folium.CircleMarker(
             location=(estacion.latitud, estacion.longitud),
             radius=radius,
@@ -181,13 +167,127 @@ def crear_mapa(id_origen, id_destino, ruta):
             fill=True,
             fill_color=color,
             fill_opacity=1,
-            tooltip=text
+            tooltip=text,
+            pane="estaciones"
         ).add_to(mapa)
+    
+    
     return mapa
+
+#Creacion del mapa
+def mostar_mapa(id_origen, id_destino, ruta):
+    # Crear un mapa centrado en Monterrey
+    fg = folium.FeatureGroup(name="RUTA")
+    for salida, llegada in Constantes.GRAFO.edges():
+        grosor = 6
+        if ruta is not None:
+            grosor = 6
+        if salida.id == llegada.id:
+            continue  #Es un trasbordo, no se dibuja
+        folium.PolyLine(
+            locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
+            color=colores_lineas[salida.linea],
+            weight=grosor,
+            opacity=0.7,
+            tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
+        ).add_to(fg)
+        
+    if ruta is not None:
+        camino = ruta["camino"]
+        for salida,llegada in zip(camino[0:-1],camino[1:]):
+            if salida.id == llegada.id:
+                continue  #Es un trasbordo, no se dibuja
+            folium.PolyLine(
+                locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
+                color="black",
+                weight=10,
+                opacity=1,
+                tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
+            ).add_to(fg)
+            folium.PolyLine(
+                locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
+                color="gray",
+                weight=8,
+                opacity=1,
+                tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
+            ).add_to(fg)
+            folium.PolyLine(
+                locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
+                color=colores_lineas[salida.linea],
+                weight=7,
+                opacity=1,
+                tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
+            ).add_to(fg)
+
+    
+    for id_estacion in Constantes.ESTACIONES.keys():
+        estacion = nodo_estacion(id_estacion)
+        text = estacion.nombre
+        if estacion.accesible:
+            text += "♿"
+        if id_estacion == id_origen:
+            folium.Marker(
+                location=(estacion.latitud, estacion.longitud),
+                icon=folium.DivIcon(
+                    html='<i class="fa fa-location-crosshairs" style="font-size:20px; color:#4285FF;"></i>',
+                    icon_size=(20, 20),
+                    icon_anchor=(10,10),
+                    ),
+                tooltip=text,
+                pane= "marcadores"
+            ).add_to(fg)
+            color = 'white'
+            radius = 5
+            folium.CircleMarker(
+                location=(estacion.latitud, estacion.longitud),
+                radius=radius,
+                color=color,
+                weight=2,
+                fill=True,
+                fill_color=color,
+                fill_opacity=1,
+                tooltip=text,
+                pane= "estaciones"
+            ).add_to(fg)
+
+        elif id_estacion == id_destino:
+            folium.Marker(
+                location=(estacion.latitud, estacion.longitud),
+                icon=folium.DivIcon(
+                    html='<i class="fa fa-location-dot" style="font-size:24px; color:red;"></i>',
+                    icon_size=(24, 24),
+                    icon_anchor=(9,24),
+                    ),
+                tooltip=text,
+                pane= "marcadores"
+            ).add_to(fg)
+            color = 'white'
+            radius = 5
+            folium.CircleMarker(
+                location=(estacion.latitud, estacion.longitud),
+                radius=radius,
+                color=color,
+                weight=2,
+                fill=True,
+                fill_color=color,
+                fill_opacity=1,
+                tooltip=text,
+                pane= "estaciones"
+            ).add_to(fg)
+        
+        
+    return fg
 
 c1, c2 = st.columns([3,2])
 with c1:
-    salida_mapa=st_folium(crear_mapa(st.session_state.origen, st.session_state.destino, ruta), width=700, height=600, returned_objects=["last_object_clicked"], key="mapa")
+
+    salida_mapa=st_folium(crear_mapa_base(),
+        width=700,
+        height=600,
+        returned_objects=["last_object_clicked"],
+        key="mapa",
+        feature_group_to_add=mostar_mapa(st.session_state.origen, st.session_state.destino, ruta)
+        )
 if salida_mapa is not None:
     clic=salida_mapa.get("last_object_clicked")
     if clic is not None and clic != st.session_state.ultimo_click:

@@ -20,7 +20,7 @@ TIEMPO_DE_SALIDA = 0 # minutos
 VELOCIDAD_MAXIMA = 70 #km/h
 
 colores_lineas = {
-    1: "#FFFF00",  # Amarillo
+    1: "#FFD60A",  # Amarillo
     2: "#00FF00",  # Verde
     3: "#FF0000",  # Rojo  
 }
