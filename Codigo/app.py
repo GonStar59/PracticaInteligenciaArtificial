@@ -249,12 +249,17 @@ def mostar_mapa(id_origen, id_destino, ruta):
         radio = math.sqrt((cordsOr[0]-centro[0])**2+(cordsOr[1]-centro[1])**2)
 
         anguloI = math.atan2(cordsOr[1] - centro[1], cordsOr[0] - centro[0])
-        for theta in range(1,31,1):
-            theta = theta / 10
+        coefdeAplastamiento=0.5
+        for theta in range(1,31,3):
+            theta = -theta / 10
             
-            newCords = ((centro[0]+radio*math.cos(anguloI-theta)),(centro[1]+radio*math.sin(anguloI-theta)))
+            #idea aplicar un giro antes para que nuestro puntos esten solo en las cordenadas x pra achatar las cordenadas y y luego aplicar el giro invero el angulo de giro es nuetro angulo inicial
+            sinGiro=[(radio*math.cos(theta)),(radio*coefdeAplastamiento*math.sin(theta))]
+            #girarlo y desplazamiento a nueto centro
+            nuevaLat= centro[0] + (sinGiro[0]*math.cos(anguloI)-sinGiro[1]*math.sin(anguloI))
+            nuevaLong= centro[1] + (sinGiro[0]*math.sin(anguloI)+sinGiro[1]*math.cos(anguloI))
             folium.CircleMarker(
-                location=newCords,
+                location=(nuevaLat,nuevaLong),
                 radius=2,
                 color="blue",
                 weight=2,
