@@ -1,5 +1,5 @@
 import zoneinfo
-
+import math
 import streamlit as st
 import Datos
 import Constantes
@@ -153,7 +153,7 @@ if st.session_state.origen is not None and st.session_state.destino is not None 
         if ruta is None:
             sin_ruta=True
 
-
+#Creacion del mapa
 def crear_mapa_base():
     # Crear un mapa centrado en Monterrey
     mapa = folium.Map(location=[25.6866, -100.3161], zoom_start=12, tiles='Esri.WorldGrayCanvas')
@@ -186,7 +186,7 @@ def crear_mapa_base():
     
     return mapa
 
-#Creacion del mapa
+
 def mostar_mapa(id_origen, id_destino, ruta):
     # Crear un mapa centrado en Monterrey
     fg = folium.FeatureGroup(name="RUTA")
@@ -203,7 +203,10 @@ def mostar_mapa(id_origen, id_destino, ruta):
             opacity=0.7,
             tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
         ).add_to(fg)
-        
+
+
+
+    
     if ruta is not None:
         camino = ruta["camino"]
         if(len(camino)>1):
@@ -232,7 +235,37 @@ def mostar_mapa(id_origen, id_destino, ruta):
                     tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
                 ).add_to(fg)
 
-    
+        #como no se ve vien en el mapa cuando tienes que andar vamos a hacer una curva como maps que te lo muestre con puntitos que son los puntos normales de siempre de las esatciones pero grises y mas pequeños
+        #para ello hay que parametrizar la curva entre ambos puntos un poco lio que debe estar centrada en la mitad de ambas rectas  ooooo si lo multiplico por sus cordenadas da bien el calculo a ver probemos
+        origen = next(iter(Constantes.ESTACIONES[id_origen].values()))
+        destino = next(iter(Constantes.ESTACIONES[id_destino].values()))
+
+
+        cordsOr=[origen.latitud,origen.longitud]
+        cordsDes=[destino.latitud,destino.longitud]
+        #calcuylamos el centro del circulo
+        centro = [(cordsOr[0]+cordsDes[0])/2,(cordsOr[1]+cordsDes[1])/2]
+        #calculamos el radio del circulo
+        radio = math.sqrt((cordsOr[0]-centro[0])**2+(cordsOr[1]-centro[1])**2)
+
+        anguloI = math.atan2(cordsOr[1] - centro[1], cordsOr[0] - centro[0])
+        for theta in range(1,31,1):
+            theta = theta / 10
+            
+            newCords = ((centro[0]+radio*math.cos(anguloI-theta)),(centro[1]+radio*math.sin(anguloI-theta)))
+            folium.CircleMarker(
+                location=newCords,
+                radius=2,
+                color="blue",
+                weight=2,
+                fill=True,
+                fill_color="blue",
+                fill_opacity=1,
+            ).add_to(fg)
+
+
+       
+
     for id_estacion in Constantes.ESTACIONES.keys():
         estacion = nodo_estacion(id_estacion)
         text = estacion.nombre
@@ -313,11 +346,11 @@ if salida_mapa is not None:
 with c2:
     st.subheader("Ruta a tomar")
     if falta_hora:
-        st.warning("Para 'Llegar antes de' selecciona una hora de llegada")
+        st.warning("Para 'Llegar antes de' selecciona una hora de llegada",icon=":material/alarm_off:")
     elif misma_estacion:
         st.warning("Origen y salida son la misma estación")
     elif sin_ruta:
-        st.warning("No hay ruta posible con estas opciones")
+        st.warning("No hay ruta posible con estas opciones",icon=":material/conversion_path_off:")
     elif(ruta is None):
         st.info("Selecciona una estación de origen y una estación de destino para calcular su ruta.")
     else:
