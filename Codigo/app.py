@@ -27,8 +27,8 @@ if 'origen' not in st.session_state:
     st.session_state.origen = None
 if 'destino' not in st.session_state:
     st.session_state.destino = None
-if 'ultimo_click' not in st.session_state:
-    st.session_state.ultimo_click = None   
+if 'ultimo_click_count' not in st.session_state:
+    st.session_state.ultimo_click_count = 0   
 if 'pendiente' not in st.session_state:
     st.session_state.pendiente = None
 
@@ -78,6 +78,7 @@ def intercambiar_estaciones():
 def limpiar_seleccion():
     st.session_state.origen = None
     st.session_state.destino = None
+    
 
 def aplicar_clic(id_estacion):
     if st.session_state.origen is None:
@@ -309,14 +310,15 @@ with c1:
     salida_mapa=st_folium(crear_mapa_base(),
         width=700,
         height=600,
-        returned_objects=["last_object_clicked"],
+        returned_objects=["last_object_clicked","last_object_clicked_count"],
         key="mapa",
         feature_group_to_add=mostar_mapa(st.session_state.origen, st.session_state.destino, ruta)
         )
 if salida_mapa is not None:
+    numClicks=salida_mapa.get("last_object_clicked_count")
     clic=salida_mapa.get("last_object_clicked")
-    if clic is not None and clic != st.session_state.ultimo_click:
-        st.session_state.ultimo_click=clic
+    if clic is not None and numClicks is not None and numClicks > st.session_state.ultimo_click_count:
+        st.session_state.ultimo_click_count=numClicks
         id_estacion=estacion_mas_cercana(clic["lat"] , clic["lng"])
         if id_estacion is not None:
             st.session_state.pendiente=id_estacion
