@@ -113,9 +113,12 @@ def mostar(ruta,colores_lineas):# no va a funcionar igual pero funcionara
                                     display: inline-flex !important;
                                     align-items: center;
                                     justify-content: center;
+                                    
                                 }}
                                 .st-key-tramo_{i} [data-testid="stColumn"]:nth-child(1) p span {{
                                     font-size: 16px !important;
+                                    margin-bottom: 1px;
+                                    margin-right: 1px;
                                 }}
                             </style>
                             """, unsafe_allow_html=True
