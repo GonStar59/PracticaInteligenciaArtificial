@@ -173,7 +173,7 @@ def mostarMapaAndar(fg,origen,destino):
 
     anguloI = math.atan2(cordsOr[1] - centro[1], cordsOr[0] - centro[0])
     coefdeAplastamiento=0.5
-    for theta in range(1,31,4):
+    for theta in range(4,31,4):
         theta = theta / 10
         
         #idea aplicar un giro antes para que nuestro puntos esten solo en las cordenadas x pra achatar las cordenadas y y luego aplicar el giro invero el angulo de giro es nuetro angulo inicial
