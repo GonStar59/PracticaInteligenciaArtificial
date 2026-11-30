@@ -119,6 +119,9 @@ else:
 
 with st.sidebar:  
     hora_salida = st.time_input(etiqHora, key="hora_salida", value=None, step=60)
+    falta_hora=LlegarantesActivado and hora_salida is None
+    if falta_hora:
+        st.warning("Elige hora de llegada o desactiva la función")
     st.date_input(etiqDia,key="dia_salida", value=datetime.now(ZoneInfo("America/Monterrey")).date(),format="DD/MM/YYYY")
     st.toggle("Adaptada a movilidad reducida", value=False, key="accesibilidad_cliente")
     st.toggle("Evitar trasbordos", value=False, key="evitar_trasbordos")
@@ -140,7 +143,7 @@ opciones_de_viaje = {
 
 #Calculo de la ruta cuando hay origen y destino
 ruta = None
-if st.session_state.origen is not None and st.session_state.destino is not None:
+if st.session_state.origen is not None and st.session_state.destino is not None and not falta_hora:
     ruta = calcular_ruta(st.session_state.origen, st.session_state.destino, opciones_de_viaje)
 
 
@@ -302,7 +305,9 @@ if salida_mapa is not None:
 
 with c2:
     st.subheader("Ruta a tomar")
-    if(ruta == None):
+    if falta_hora:
+        st.warning("Para 'Llegar antes de' selecciona una hora de llegada")
+    elif(ruta is None):
         st.info("Selecciona una estación de origen y una estación de destino para calcular su ruta.")
     else:
         mostar(ruta,colores_lineas)
