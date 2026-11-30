@@ -1,4 +1,7 @@
+import math
 
+import folium
+import Constantes
 import streamlit as st
 
 def mostar(ruta,colores_lineas):# no va a funcionar igual pero funcionara
@@ -157,7 +160,40 @@ def mostar(ruta,colores_lineas):# no va a funcionar igual pero funcionara
                         
             
         
-    
+def mostarMapaAndar(fg,origen,destino):
+    #como no se ve vien en el mapa cuando tienes que andar vamos a hacer una curva como maps que te lo muestre con puntitos que son los puntos normales de siempre de las esatciones pero grises y mas pequeños
+    #para ello hay que parametrizar la curva entre ambos puntos un poco lio que debe estar centrada en la mitad de ambas rectas  ooooo si lo multiplico por sus cordenadas da bien el calculo a ver probemos
+
+    cordsOr=[origen.latitud,origen.longitud]
+    cordsDes=[destino.latitud,destino.longitud]
+    #calcuylamos el centro del circulo
+    centro = [(cordsOr[0]+cordsDes[0])/2,(cordsOr[1]+cordsDes[1])/2]
+    #calculamos el radio del circulo
+    radio = math.sqrt((cordsOr[0]-centro[0])**2+(cordsOr[1]-centro[1])**2)
+
+    anguloI = math.atan2(cordsOr[1] - centro[1], cordsOr[0] - centro[0])
+    coefdeAplastamiento=0.5
+    for theta in range(1,31,4):
+        theta = theta / 10
+        
+        #idea aplicar un giro antes para que nuestro puntos esten solo en las cordenadas x pra achatar las cordenadas y y luego aplicar el giro invero el angulo de giro es nuetro angulo inicial
+        sinGiro=[(radio*math.cos(theta)),(radio*coefdeAplastamiento*math.sin(theta))]
+        #girarlo y desplazamiento a nueto centro
+        nuevaLat= centro[0] + (sinGiro[0]*math.cos(anguloI)-sinGiro[1]*math.sin(anguloI))
+        nuevaLong= centro[1] + (sinGiro[0]*math.sin(anguloI)+sinGiro[1]*math.cos(anguloI))
+        folium.CircleMarker(
+            location=(nuevaLat,nuevaLong),
+            radius=4,
+            color="white",
+            weight=1,
+            fill=True,
+            fill_color="gray",
+            fill_opacity=1,
+            pane="andar"
+        ).add_to(fg)
+
+
+       
        
     
             

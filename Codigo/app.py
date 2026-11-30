@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 import folium
 from streamlit_folium import st_folium
 from CalcularRuta import calcular_ruta
-from MostarRutaMaps import mostar
+from MostarRutaMaps import mostar,mostarMapaAndar
 
 #Informacion de pestaña
 st.set_page_config(page_title="Metro Monterrey", page_icon=Constantes.ICON, layout="wide")
@@ -158,6 +158,7 @@ def crear_mapa_base():
     # Crear un mapa centrado en Monterrey
     mapa = folium.Map(location=[25.6866, -100.3161], zoom_start=12, tiles='Esri.WorldGrayCanvas')
 
+    folium.map.CustomPane("andar", z_index=440).add_to(mapa)
     folium.map.CustomPane("estaciones", z_index=450).add_to(mapa)
     folium.map.CustomPane("marcadores", z_index=500).add_to(mapa)
     
@@ -209,6 +210,15 @@ def mostar_mapa(id_origen, id_destino, ruta):
     
     if ruta is not None:
         camino = ruta["camino"]
+        origen = next(iter(Constantes.ESTACIONES[id_origen].values()))
+        destino = next(iter(Constantes.ESTACIONES[id_destino].values()))
+        if(camino[0].id != id_origen):
+            mostarMapaAndar(fg,origen,camino[0])
+
+        if(camino[-1].id != id_destino):
+            mostarMapaAndar(fg,destino,camino[-1])
+        
+
         if(len(camino)>1):
             for salida, llegada in zip(camino[0:-1],camino[1:]):
                 if salida.id == llegada.id:
@@ -234,42 +244,6 @@ def mostar_mapa(id_origen, id_destino, ruta):
                     opacity=1,
                     tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
                 ).add_to(fg)
-
-        #como no se ve vien en el mapa cuando tienes que andar vamos a hacer una curva como maps que te lo muestre con puntitos que son los puntos normales de siempre de las esatciones pero grises y mas pequeños
-        #para ello hay que parametrizar la curva entre ambos puntos un poco lio que debe estar centrada en la mitad de ambas rectas  ooooo si lo multiplico por sus cordenadas da bien el calculo a ver probemos
-        origen = next(iter(Constantes.ESTACIONES[id_origen].values()))
-        destino = next(iter(Constantes.ESTACIONES[id_destino].values()))
-
-
-        cordsOr=[origen.latitud,origen.longitud]
-        cordsDes=[destino.latitud,destino.longitud]
-        #calcuylamos el centro del circulo
-        centro = [(cordsOr[0]+cordsDes[0])/2,(cordsOr[1]+cordsDes[1])/2]
-        #calculamos el radio del circulo
-        radio = math.sqrt((cordsOr[0]-centro[0])**2+(cordsOr[1]-centro[1])**2)
-
-        anguloI = math.atan2(cordsOr[1] - centro[1], cordsOr[0] - centro[0])
-        coefdeAplastamiento=0.5
-        for theta in range(1,31,3):
-            theta = -theta / 10
-            
-            #idea aplicar un giro antes para que nuestro puntos esten solo en las cordenadas x pra achatar las cordenadas y y luego aplicar el giro invero el angulo de giro es nuetro angulo inicial
-            sinGiro=[(radio*math.cos(theta)),(radio*coefdeAplastamiento*math.sin(theta))]
-            #girarlo y desplazamiento a nueto centro
-            nuevaLat= centro[0] + (sinGiro[0]*math.cos(anguloI)-sinGiro[1]*math.sin(anguloI))
-            nuevaLong= centro[1] + (sinGiro[0]*math.sin(anguloI)+sinGiro[1]*math.cos(anguloI))
-            folium.CircleMarker(
-                location=(nuevaLat,nuevaLong),
-                radius=2,
-                color="blue",
-                weight=2,
-                fill=True,
-                fill_color="blue",
-                fill_opacity=1,
-            ).add_to(fg)
-
-
-       
 
     for id_estacion in Constantes.ESTACIONES.keys():
         estacion = nodo_estacion(id_estacion)
