@@ -190,8 +190,8 @@ def crear_mapa_base():
         folium.CircleMarker(
             location=(estacion.latitud, estacion.longitud),
             radius=radius,
-            color=color,
-            weight=2,
+            color="white",
+            weight=1,
             fill=True,
             fill_color=color,
             fill_opacity=1,
