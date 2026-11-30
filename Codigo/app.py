@@ -4,7 +4,7 @@ import streamlit as st
 import Datos
 import Constantes
 import unicodedata
-from datetime import datetime, time ,date
+from datetime import datetime
 from zoneinfo import ZoneInfo
 import folium
 from streamlit_folium import st_folium
@@ -122,7 +122,7 @@ with st.sidebar:
     falta_hora=LlegarantesActivado and hora_salida is None
     if falta_hora:
         st.warning("Elige hora de llegada o desactiva la función")
-    st.date_input(etiqDia,key="dia_salida", value=datetime.now(ZoneInfo("America/Monterrey")).date(),format="DD/MM/YYYY")
+    st.date_input(etiqDia,key="dia_salida", value=datetime.now(zoneinfo.ZoneInfo("America/Monterrey")).date(),format="DD/MM/YYYY")
     st.toggle("Adaptada a movilidad reducida", value=False, key="accesibilidad_cliente")
     st.toggle("Evitar trasbordos", value=False, key="evitar_trasbordos")
 
@@ -143,8 +143,15 @@ opciones_de_viaje = {
 
 #Calculo de la ruta cuando hay origen y destino
 ruta = None
+misma_estacion=False
+sin_ruta=False
 if st.session_state.origen is not None and st.session_state.destino is not None and not falta_hora:
-    ruta = calcular_ruta(st.session_state.origen, st.session_state.destino, opciones_de_viaje)
+    if(st.session_state.origen == st.session_state.destino):
+        misma_estacion=True
+    else:
+        ruta = calcular_ruta(st.session_state.origen, st.session_state.destino, opciones_de_viaje)
+        if ruta is None:
+            sin_ruta=True
 
 
 def crear_mapa_base():
@@ -307,6 +314,10 @@ with c2:
     st.subheader("Ruta a tomar")
     if falta_hora:
         st.warning("Para 'Llegar antes de' selecciona una hora de llegada")
+    elif misma_estacion:
+        st.warning("Origen y salida son la misma estación")
+    elif sin_ruta:
+        st.warning("No hay ruta posible con estas opciones")
     elif(ruta is None):
         st.info("Selecciona una estación de origen y una estación de destino para calcular su ruta.")
     else:
