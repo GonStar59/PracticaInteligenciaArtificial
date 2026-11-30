@@ -31,7 +31,8 @@ if 'ultimo_click_count' not in st.session_state:
     st.session_state.ultimo_click_count = 0   
 if 'pendiente' not in st.session_state:
     st.session_state.pendiente = None
-
+if 'modoActual' not in st.session_state:
+    st.session_state.modoActual = 'light'
 #Lista de estaciones
 #Eliminamos tildes a las estaciones
 def eliminar_tildes(nombre):
@@ -157,7 +158,20 @@ if st.session_state.origen is not None and st.session_state.destino is not None 
 #Creacion del mapa
 def crear_mapa_base():
     # Crear un mapa centrado en Monterrey
-    mapa = folium.Map(location=[25.6866, -100.3161], zoom_start=12, tiles='Esri.WorldGrayCanvas')
+    mapa = folium.Map(location=[25.6866, -100.3161], zoom_start=12, tiles=None)
+
+    folium.TileLayer(tiles='openstreetmap',name="OpenStreetMap").add_to(mapa)
+    folium.TileLayer(tiles='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+                    name='DarkGray',
+                    attr='Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community',
+                    ).add_to(mapa)
+    folium.TileLayer(tiles='https://tiles.stadiamaps.com/tiles/stamen_toner_dark/{z}/{x}/{y}{r}.png',
+                    name='TonerDark',
+                    attr=' hola',
+                    ).add_to(mapa)
+    folium.TileLayer(tiles='Esri.WorldGrayCanvas',name="GrayCanvas").add_to(mapa)
+
+
 
     folium.map.CustomPane("andar", z_index=440).add_to(mapa)
     folium.map.CustomPane("estaciones", z_index=450).add_to(mapa)
@@ -170,9 +184,9 @@ def crear_mapa_base():
         if estacion.accesible:
             text += "♿"
         
-        else:
-            color = 'black'
-            radius = 5
+
+        color = 'black'
+        radius = 5
         folium.CircleMarker(
             location=(estacion.latitud, estacion.longitud),
             radius=radius,
@@ -184,6 +198,10 @@ def crear_mapa_base():
             tooltip=text,
             pane="estaciones"
         ).add_to(mapa)
+
+
+    
+    folium.LayerControl(position='topleft',autoZIndex=True).add_to(mapa)
     
     
     return mapa
@@ -192,6 +210,8 @@ def crear_mapa_base():
 def mostar_mapa(id_origen, id_destino, ruta):
     # Crear un mapa centrado en Monterrey
     fg = folium.FeatureGroup(name="RUTA")
+    
+
     for salida, llegada in Constantes.GRAFO.edges():
         grosor = 6
         if ruta is not None:
@@ -301,7 +321,7 @@ def mostar_mapa(id_origen, id_destino, ruta):
                 pane= "estaciones"
             ).add_to(fg)
         
-        
+    
     return fg
 
 c1, c2 = st.columns([3,2])
