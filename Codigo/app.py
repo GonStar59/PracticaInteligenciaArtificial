@@ -167,7 +167,7 @@ def crear_mapa_base():
                     ).add_to(mapa)
     folium.TileLayer(tiles='https://tiles.stadiamaps.com/tiles/stamen_toner_dark/{z}/{x}/{y}{r}.png',
                     name='TonerDark',
-                    attr=' hola',
+                    attr='&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
                     ).add_to(mapa)
     folium.TileLayer(tiles='Esri.WorldGrayCanvas',name="GrayCanvas").add_to(mapa)
 
