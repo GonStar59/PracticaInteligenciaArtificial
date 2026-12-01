@@ -213,9 +213,9 @@ def mostar_mapa(id_origen, id_destino, ruta):
     
 
     for salida, llegada in Constantes.GRAFO.edges():
-        grosor = 6
+        grosor = 5
         if ruta is not None:
-            grosor = 6
+            grosor = 5
         if salida.id == llegada.id:
             continue  #Es un trasbordo, no se dibuja
         folium.PolyLine(
