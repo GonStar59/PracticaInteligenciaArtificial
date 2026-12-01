@@ -246,22 +246,22 @@ def mostar_mapa(id_origen, id_destino, ruta):
                     continue  #Es un trasbordo, no se dibuja
                 folium.PolyLine(
                     locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
-                    color="black",
-                    weight=10,
+                    color="white",
+                    weight=12,
                     opacity=1,
                     tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
                 ).add_to(fg)
                 folium.PolyLine(
                     locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
-                    color="gray",
-                    weight=8,
+                    color="black",
+                    weight=9,
                     opacity=1,
                     tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
                 ).add_to(fg)
                 folium.PolyLine(
                     locations=[(salida.latitud, salida.longitud), (llegada.latitud, llegada.longitud)],
                     color=colores_lineas[salida.linea],
-                    weight=7,
+                    weight=6,
                     opacity=1,
                     tooltip=f"{salida.nombre} ({salida.linea}) → {llegada.nombre} ({llegada.linea})"
                 ).add_to(fg)
