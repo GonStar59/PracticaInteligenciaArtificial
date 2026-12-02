@@ -51,9 +51,6 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
             
             
             #hacer calculos finales del tramo actual
-            
-            
-
             primeraP,ultimaP = nombresRutas[cursor.linea]
 
             minsalida = cursor.g
@@ -83,8 +80,6 @@ def formato_desde_nodo(nodo,andarAntes,andarDespues,avisos=None):
                     primeraP = ultimaP
                     ultimaP = aux
 
-               
-            
             tramoActualDict["ruta"] = primeraP +"-"+ultimaP
             horaSalida = inicio+timedelta(minutes=minsalida)   
             tramoActualDict["horaSalida"] = horaSalida

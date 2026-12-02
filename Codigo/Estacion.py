@@ -14,7 +14,6 @@ class Estacion:
         self.g = 0
         self.costeFalso = 0
 
-
     def __str__(self):
         return f"(L{self.linea}) {self.nombre} "
 

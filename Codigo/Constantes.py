@@ -11,8 +11,6 @@ ICON ="Informacion/Metrorrey_logo_2007_relanzado_oficialmente.svg"
 
 ESTACIONES = {}
 
-ACCESIBLE = False #Hay que indicar que lo tiene que escoger el usuario 
-
 #usamos la libreria networkX
 GRAFO = nx.DiGraph()
 

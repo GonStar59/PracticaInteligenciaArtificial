@@ -1,8 +1,7 @@
 import math
 import Constantes
-from Ggeneral import conseguirG
 
-def gAccesible(actual,nuevo):
+def gAccesible(actual,nuevo,conseguirG):
     #Obtenemos un coeficiente de ponderacion como las velocidades de una silla de reuda oscilan los 0.5-0.8 m/s y las de personas Adultas son alrededor de 1.43m/s 
     # El coeficiente estara entre 1.43/0.8= 1,78 y 1,43/0.5 = 2,86 como ya hemos estimado para arriba el tiempo de cambio de estaciones nos quedaremos con un coeficiente de 3 veces mas en silla que andando
     #Ya que debido ha ir en silla habra cosas que sean mas tediosas como los salva escaleras y demas

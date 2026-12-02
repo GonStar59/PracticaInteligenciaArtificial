@@ -5,6 +5,7 @@ from Gaccesible import gAccesible
 from Ggeneral import conseguirG
 from Gtransbordos import gTransbordosPenalizados
 import math
+from Gllegarantes import conseguirG as gLlegarAntes
 from datetime import datetime, time, timedelta
 from formato_desde_nodo import formato_desde_nodo as fdn
 
@@ -14,8 +15,8 @@ def calcular_ruta(origen_id , destino_id, opciones):
     #Obtener una estacion de salida
     origen = next(iter(Constantes.ESTACIONES[origen_id].values()))
     destino = next(iter(Constantes.ESTACIONES[destino_id].values()))
-
     gDar = conseguirG
+    gInversa = gLlegarAntes
 
     accesible = opciones["accesibilidad_cliente"]
     penalizarTransbordos = opciones["evitar_trasbordos"]
@@ -41,33 +42,34 @@ def calcular_ruta(origen_id , destino_id, opciones):
 
 
         
-        gDar = gAccesible
+        gDar = partial(gAccesible,conseguirG=gDar) # Creamos una nueva función g que tenga en cuenta la accesibilidad y que use la función conseguirG para calcular el coste g general
+        gInversa = partial(gAccesible,conseguirG=gInversa) # Creamos una nueva función g que tenga en cuenta la accesibilidad y que use la función conseguirG inversa para calcular el coste g general
+        
+        if origen.id == destino.id: # Tras cambiar de estacion coinciden origen y destino, no hace falta coger el metro
+            tiempo = tiempo_andandoInicio + tiempo_andandoFinal
+            base = datetime.combine(opciones["dia_salida"], time.min) + timedelta(minutes=opciones["hora_salida"])
+            salida = base - timedelta(minutes=tiempo) if opciones["llegar_antes"] else base
+            return {"camino": [origen], "coste": 0.0, "costeConCambios": tiempo, "transbordos": 0,
+                    "listaInfo": [{"tipo": "andar", "tiempo": tiempo, "horaSalida": salida}],
+                    "hora_salida": salida, "hora_llegada": salida + timedelta(minutes=tiempo),
+                    "avisos": avisos, "resumen": ":material/directions_walk:"}
 
     if penalizarTransbordos:
 
         gDar = partial(gTransbordosPenalizados,conseguirG=gDar)
+        gInversa = partial(gTransbordosPenalizados,conseguirG=gInversa)
         
     if opciones["llegar_antes"]:
-        def calcularA_estrella(origen, destino, dia, hora, conseguirG):
-            Constantes.setDSalida(dia)
-            Constantes.setTSalida(hora - tiempo_andandoFinal)
-            return(A_estrella(origen, destino, conseguirG))
 
-        # Primera estimación con getH, retrocedo iterativamente despues
-        tiempo_antes = math.floor(origen.getH(destino))
-        nodo = calcularA_estrella(origen, destino, opciones["dia_salida"], opciones["hora_salida"] - tiempo_antes, gDar)
-        if nodo is None:
-            return None
+        
+        Constantes.setDSalida(opciones["dia_salida"])
+        Constantes.setTSalida(opciones["hora_salida"]-tiempo_andandoFinal-1)#estimacion de cuandos e sale realmente si se va en silla de ruedas menos 1 para llegar antes y no justo ahi
 
-        tiempo_llegada = nodo.g
-        while (tiempo_llegada > tiempo_antes):
-            tiempo_antes = tiempo_llegada
-            nodo = calcularA_estrella(origen, destino, opciones["dia_salida"], opciones["hora_salida"] - tiempo_antes, gDar)
-            if nodo is None:
-                return None
-            tiempo_llegada = nodo.g
+        nodoInicial = A_estrella(destino, origen, gInversa)
+        Constantes.setDSalida(opciones["dia_salida"])
+        Constantes.setTSalida(opciones["hora_salida"]-tiempo_andandoFinal-nodoInicial.g-1)#estimacion de cuandos e sale realmente si se va en silla de ruedas
+        nodoFinal =   A_estrella(origen, destino, gDar)
 
-        nodoFinal = nodo
     else :
         Constantes.setDSalida(opciones["dia_salida"])
         Constantes.setTSalida(opciones["hora_salida"]+tiempo_andandoInicio)#estimacion de cuandos e sale realmente si se va en silla de ruedas

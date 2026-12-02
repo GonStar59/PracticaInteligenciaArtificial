@@ -1,15 +1,22 @@
 
+from Algoritmo import A_estrella
 from Main import setConstantes
 import math
 import Constantes
 from datetime import datetime, date, time, timedelta
 from CalcularRuta import calcular_ruta
+import Gllegarantes
+opciones = {}
+tiempo_andandoFinal = 0
+origen = 0
+destino = 0
 
 
 
+for i in range(0,361):
 
-
-
+     #print(f"({i*2} % 15)//2 = {(-i*2 % 15)//2}\t {((((i+8)*2)) % 15)//2} ")
+     print(f"({i} % 5) = {(-i % 5)}\t {(i% 5)} ")
 
 setConstantes()
 

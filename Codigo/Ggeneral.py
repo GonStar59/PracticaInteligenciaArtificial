@@ -63,16 +63,14 @@ def esperarLinea1(horaActual,tiempoHastaAqui): #es igual en ambas lineas
     if (mes == 12 and dia == 25) or (mes == 1 and dia == 1):
         horaInicio = 7*60
 
-    
     #Pasa alrededor de cada 5 minutos en hora punta y alredodror de cada 7 en hora no punta y el ultimo tren esta fijo
-    
     if horaPorEstacion >= horaInicio and horaPorEstacion < 10*60:#cada 5 min el tren
         #coger el siguiente tren 
         normalizar = horaPorEstacion - horaInicio # Tiempo entre el incio de la franja horaria y la horaPorEstación
         tiempoHastaSiguienteTren = (-normalizar % 5) 
         # (-normalizar % 5) da 0 si normalizar multiplo de 5 y sino da 5-(normalizar%5)
 
-    elif horaPorEstacion >= 10*60 and horaPorEstacion < (14*60+30):#cada 7,5 min el tren se tiene que hacer un pcoo de redondeo pero que cuadre para q no falle y te diga el programa que esepres cuando no
+    elif horaPorEstacion >= 10*60 and horaPorEstacion < (14*60+30):#cada 7,5 min el tren se tiene que hacer un poco de redondeo pero que cuadre para q no falle y te diga el programa que esepres cuando no
 
         #coger el siguiente tren 
         normalizar = horaPorEstacion - 10*60
