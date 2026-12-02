@@ -3,5 +3,5 @@ geopy==2.5.0
 matplotlib==3.11.2
 networkx==3.7
 pqdict==1.5.2
-streamlit==1.67.0
-streamlit_folium==0.28.0
+streamlit==1.68.0
+streamlit_folium==0.28.1
