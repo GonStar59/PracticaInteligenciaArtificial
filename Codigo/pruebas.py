@@ -1,11 +1,6 @@
 
-from Algoritmo import A_estrella
 from Main import setConstantes
-import math
 import Constantes
-from datetime import datetime, date, time, timedelta
-from CalcularRuta import calcular_ruta
-import Gllegarantes
 opciones = {}
 tiempo_andandoFinal = 0
 origen = 0

@@ -1,5 +1,4 @@
 import zoneinfo
-import math
 import streamlit as st
 import Datos
 import Constantes

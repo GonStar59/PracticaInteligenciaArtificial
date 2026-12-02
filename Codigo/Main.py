@@ -1,7 +1,5 @@
 from Estacion import Estacion
-import matplotlib.pyplot as plt
-import networkx as nx
-from Constantes import INFO_JSON,ESTACIONES,GRAFO,VELOCIDAD_MAXIMA, setVelMax ,setTSalida
+from Constantes import INFO_JSON,ESTACIONES,GRAFO,setVelMax
 import json
 
 

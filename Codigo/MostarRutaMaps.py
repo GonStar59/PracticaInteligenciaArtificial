@@ -1,7 +1,6 @@
 import math
 
 import folium
-import Constantes
 import streamlit as st
 
 def mostar(ruta,colores_lineas):# no va a funcionar igual pero funcionara
