@@ -147,6 +147,8 @@ def esperarLinea2y3(horaActual,tiempoHastaAqui):
             # Es de madrugada: retrocedemos hasta el último tren de ayer
             if horaInicio == 7*60:
                 tiempoHastaSiguienteTren = horaPorEstacion + (24 * 60 - (22*60+30))  # Último tren de ayer a las 22:30
+            elif (mes == 12 and dia == 26) or (mes == 1 and dia == 2):
+                tiempoHastaSiguienteTren = horaPorEstacion + (24 * 60 - (23*60+55))  # Último tren de ayer a las 23:55
             else:
                 tiempoHastaSiguienteTren = horaPorEstacion + (24 * 60 - (23*60+54))  # Último tren de ayer a las 23:54
 
