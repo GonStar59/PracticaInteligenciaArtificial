@@ -106,7 +106,7 @@ def esperarLinea1(horaActual,tiempoHastaAqui):
             
             if horaInicio == 7*60:
                 tiempoHastaSiguienteTren = horaPorEstacion + (24 * 60 - (22*60+30))  # Último tren de ayer a las 22:30
-            elif weekday == 0 or weekday == 6:
+            elif (weekday == 0 or weekday == 6) and not ((mes == 12 and dia == 26) or (mes == 1 and dia == 2)):
                 tiempoHastaSiguienteTren = horaPorEstacion + (24 * 60 - (23*60+54))  # Último tren de ayer a las 23:54            
             else:
                 tiempoHastaSiguienteTren = horaPorEstacion + (24 * 60 - (23*60+55))  # Último tren de ayer a las 23:55
