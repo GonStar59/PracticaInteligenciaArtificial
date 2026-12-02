@@ -3,9 +3,9 @@ from datetime import datetime,date,time,timedelta
 import Constantes 
 
 def conseguirG(actual, nuevo):
-    # Devuelve lo que hay que sumarle al G del anterior, es el tiempo que se tarda desde la actual hasta nuevo en minutos
-    # la idea seria tener en cuenta los transbordos y con la informacion que tenemos recolectada podemos tener en cuenta cuando pasa el tren y todo
-    # Si estas ya en el tren no tienes que esperar a que pase etc etc etc
+    # Devuelve lo que hay que sumarle al G del anterior, es el tiempo que se tarda desde actual hasta nuevo en minutos
+    # Utilizamos los transbordos y la información que tenemos recopilada para tener en cuenta cuando pasa el tren y otros detalles
+    # Si estás ya en el tren no tienes que esperar a que pase
 
     if(actual == nuevo):
         return 0
@@ -105,6 +105,8 @@ def esperarLinea1(horaActual,tiempoHastaAqui): #es igual en ambas lineas
             
             if horaInicio == 7*60:
                 tiempoHastaSiguienteTren = horaPorEstacion + (24 * 60 - (22*60+30))  # Último tren de ayer a las 22:30
+            elif weekday == 0 or weekday == 6:
+                tiempoHastaSiguienteTren = horaPorEstacion + (24 * 60 - (23*60+54))  # Último tren de ayer a las 23:54            
             else:
                 tiempoHastaSiguienteTren = horaPorEstacion + (24 * 60 - (23*60+55))  # Último tren de ayer a las 23:55
             
